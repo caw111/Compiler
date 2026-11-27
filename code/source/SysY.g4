@@ -26,7 +26,7 @@ constDef
 
 constInitVal
     : constExp
-    | '{' (constExp (',' constExp)*)? '}'
+    | '{' (constExp (   ',' constExp)*)? '}'
     | STRINGCONST
     ;
 

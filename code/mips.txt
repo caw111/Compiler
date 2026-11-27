@@ -1,0 +1,818 @@
+.data
+str_0:
+.byte 114, 97, 119, 61, 0
+str_1:
+.byte 10, 0
+str_2:
+.byte 117, 112, 112, 101, 114, 61, 0
+str_3:
+.byte 10, 0
+str_4:
+.byte 85, 61, 0
+str_5:
+.byte 32, 76, 61, 0
+str_6:
+.byte 32, 68, 61, 0
+str_7:
+.byte 32, 79, 61, 0
+str_8:
+.byte 10, 0
+str_9:
+.byte 115, 99, 111, 114, 101, 61, 0
+str_10:
+.byte 10, 0
+str_11:
+.byte 114, 101, 118, 101, 114, 115, 101, 61, 0
+str_12:
+.byte 10, 0
+.text
+.globl main
+main:
+jal fn_main
+nop
+li $v0, 10
+syscall
+fn_classify:
+addiu $sp, $sp, -88
+sw $fp, 0($sp)
+sw $ra, 4($sp)
+move $fp, $sp
+lw $t0, 88($fp)
+sb $t0, 8($fp)
+addiu $t0, $fp, 8
+sw $t0, 12($fp)
+lw $t0, 12($fp)
+lbu $t1, 0($t0)
+sw $t1, 16($fp)
+lw $t0, 16($fp)
+li $t1, 65
+slt $t2, $t0, $t1
+xori $t2, $t2, 1
+sw $t2, 20($fp)
+lw $t0, 20($fp)
+beq $t0, $zero, asm_0
+nop
+j L_3
+nop
+asm_0:
+j L_1
+nop
+L_3:
+addiu $t0, $fp, 8
+sw $t0, 24($fp)
+lw $t0, 24($fp)
+lbu $t1, 0($t0)
+sw $t1, 28($fp)
+lw $t0, 28($fp)
+li $t1, 90
+slt $t2, $t1, $t0
+xori $t2, $t2, 1
+sw $t2, 32($fp)
+lw $t0, 32($fp)
+beq $t0, $zero, asm_1
+nop
+j L_0
+nop
+asm_1:
+j L_1
+nop
+L_0:
+li $v0, 1
+j exit_classify
+nop
+j L_2
+nop
+L_1:
+L_2:
+addiu $t0, $fp, 8
+sw $t0, 36($fp)
+lw $t0, 36($fp)
+lbu $t1, 0($t0)
+sw $t1, 40($fp)
+lw $t0, 40($fp)
+li $t1, 97
+slt $t2, $t0, $t1
+xori $t2, $t2, 1
+sw $t2, 44($fp)
+lw $t0, 44($fp)
+beq $t0, $zero, asm_2
+nop
+j L_7
+nop
+asm_2:
+j L_5
+nop
+L_7:
+addiu $t0, $fp, 8
+sw $t0, 48($fp)
+lw $t0, 48($fp)
+lbu $t1, 0($t0)
+sw $t1, 52($fp)
+lw $t0, 52($fp)
+li $t1, 122
+slt $t2, $t1, $t0
+xori $t2, $t2, 1
+sw $t2, 56($fp)
+lw $t0, 56($fp)
+beq $t0, $zero, asm_3
+nop
+j L_4
+nop
+asm_3:
+j L_5
+nop
+L_4:
+li $v0, 2
+j exit_classify
+nop
+j L_6
+nop
+L_5:
+L_6:
+addiu $t0, $fp, 8
+sw $t0, 60($fp)
+lw $t0, 60($fp)
+lbu $t1, 0($t0)
+sw $t1, 64($fp)
+lw $t0, 64($fp)
+li $t1, 48
+slt $t2, $t0, $t1
+xori $t2, $t2, 1
+sw $t2, 68($fp)
+lw $t0, 68($fp)
+beq $t0, $zero, asm_4
+nop
+j L_11
+nop
+asm_4:
+j L_9
+nop
+L_11:
+addiu $t0, $fp, 8
+sw $t0, 72($fp)
+lw $t0, 72($fp)
+lbu $t1, 0($t0)
+sw $t1, 76($fp)
+lw $t0, 76($fp)
+li $t1, 57
+slt $t2, $t1, $t0
+xori $t2, $t2, 1
+sw $t2, 80($fp)
+lw $t0, 80($fp)
+beq $t0, $zero, asm_5
+nop
+j L_8
+nop
+asm_5:
+j L_9
+nop
+L_8:
+li $v0, 3
+j exit_classify
+nop
+j L_10
+nop
+L_9:
+L_10:
+li $v0, 4
+j exit_classify
+nop
+li $v0, 0
+j exit_classify
+nop
+exit_classify:
+move $sp, $fp
+lw $ra, 4($sp)
+lw $t9, 0($sp)
+addiu $sp, $sp, 88
+move $fp, $t9
+jr $ra
+nop
+fn_toUpper:
+addiu $sp, $sp, -88
+sw $fp, 0($sp)
+sw $ra, 4($sp)
+move $fp, $sp
+lw $t0, 88($fp)
+sb $t0, 8($fp)
+addiu $t0, $fp, 8
+sw $t0, 16($fp)
+lw $t0, 16($fp)
+lbu $t1, 0($t0)
+sw $t1, 20($fp)
+lw $t0, 20($fp)
+li $t1, 97
+slt $t2, $t0, $t1
+xori $t2, $t2, 1
+sw $t2, 24($fp)
+lw $t0, 24($fp)
+beq $t0, $zero, asm_6
+nop
+j L_15
+nop
+asm_6:
+j L_13
+nop
+L_15:
+addiu $t0, $fp, 8
+sw $t0, 28($fp)
+lw $t0, 28($fp)
+lbu $t1, 0($t0)
+sw $t1, 32($fp)
+lw $t0, 32($fp)
+li $t1, 122
+slt $t2, $t1, $t0
+xori $t2, $t2, 1
+sw $t2, 36($fp)
+lw $t0, 36($fp)
+beq $t0, $zero, asm_7
+nop
+j L_12
+nop
+asm_7:
+j L_13
+nop
+L_12:
+addiu $t0, $fp, 12
+sw $t0, 40($fp)
+addiu $t0, $fp, 8
+sw $t0, 44($fp)
+lw $t0, 44($fp)
+lbu $t1, 0($t0)
+sw $t1, 48($fp)
+lw $t0, 48($fp)
+li $t1, 97
+subu $t2, $t0, $t1
+sw $t2, 52($fp)
+lw $t0, 52($fp)
+li $t1, 65
+addu $t2, $t0, $t1
+sw $t2, 56($fp)
+lw $t0, 56($fp)
+lw $t1, 40($fp)
+sw $t0, 0($t1)
+addiu $t0, $fp, 12
+sw $t0, 60($fp)
+lw $t0, 60($fp)
+lw $t1, 0($t0)
+sw $t1, 64($fp)
+lw $t0, 64($fp)
+andi $t1, $t0, 255
+sw $t1, 68($fp)
+lw $t0, 68($fp)
+andi $t1, $t0, 255
+sw $t1, 72($fp)
+lw $v0, 72($fp)
+j exit_toUpper
+nop
+j L_14
+nop
+L_13:
+L_14:
+addiu $t0, $fp, 8
+sw $t0, 76($fp)
+lw $t0, 76($fp)
+lbu $t1, 0($t0)
+sw $t1, 80($fp)
+lw $t0, 80($fp)
+andi $t1, $t0, 255
+sw $t1, 84($fp)
+lw $v0, 84($fp)
+j exit_toUpper
+nop
+li $v0, 0
+j exit_toUpper
+nop
+exit_toUpper:
+move $sp, $fp
+lw $ra, 4($sp)
+lw $t9, 0($sp)
+addiu $sp, $sp, 88
+move $fp, $t9
+jr $ra
+nop
+fn_main:
+addiu $sp, $sp, -480
+sw $fp, 0($sp)
+sw $ra, 4($sp)
+move $fp, $sp
+addiu $t0, $fp, 36
+sw $t0, 56($fp)
+lw $t0, 56($fp)
+li $t1, 20
+asm_8:
+beq $t1, $zero, asm_9
+nop
+sb $zero, 0($t0)
+addiu $t0, $t0, 1
+addiu $t1, $t1, -1
+j asm_8
+nop
+asm_9:
+li $t0, 0
+lw $t1, 56($fp)
+sw $t0, 0($t1)
+lw $t0, 56($fp)
+li $t1, 1
+sll $t1, $t1, 2
+addu $t2, $t0, $t1
+sw $t2, 60($fp)
+li $t0, 0
+lw $t1, 60($fp)
+sw $t0, 0($t1)
+lw $t0, 56($fp)
+li $t1, 2
+sll $t1, $t1, 2
+addu $t2, $t0, $t1
+sw $t2, 64($fp)
+li $t0, 0
+lw $t1, 64($fp)
+sw $t0, 0($t1)
+lw $t0, 56($fp)
+li $t1, 3
+sll $t1, $t1, 2
+addu $t2, $t0, $t1
+sw $t2, 68($fp)
+li $t0, 0
+lw $t1, 68($fp)
+sw $t0, 0($t1)
+lw $t0, 56($fp)
+li $t1, 4
+sll $t1, $t1, 2
+addu $t2, $t0, $t1
+sw $t2, 72($fp)
+li $t0, 0
+lw $t1, 72($fp)
+sw $t0, 0($t1)
+addiu $t0, $fp, 76
+sw $t0, 80($fp)
+li $t0, 0
+lw $t1, 80($fp)
+sw $t0, 0($t1)
+addiu $t0, $fp, 88
+sw $t0, 92($fp)
+li $t0, 0
+lw $t1, 92($fp)
+sw $t0, 0($t1)
+L_16:
+addiu $t0, $fp, 76
+sw $t0, 96($fp)
+lw $t0, 96($fp)
+lw $t1, 0($t0)
+sw $t1, 100($fp)
+lw $t0, 100($fp)
+li $t1, 12
+slt $t2, $t0, $t1
+sw $t2, 104($fp)
+lw $t0, 104($fp)
+beq $t0, $zero, asm_10
+nop
+j L_17
+nop
+asm_10:
+j L_18
+nop
+L_17:
+addiu $t0, $fp, 8
+sw $t0, 108($fp)
+addiu $t0, $fp, 76
+sw $t0, 112($fp)
+lw $t0, 112($fp)
+lw $t1, 0($t0)
+sw $t1, 116($fp)
+lw $t0, 108($fp)
+lw $t1, 116($fp)
+addu $t2, $t0, $t1
+sw $t2, 120($fp)
+li $v0, 12
+syscall
+andi $v0, $v0, 255
+sw $v0, 124($fp)
+lw $t0, 124($fp)
+andi $t1, $t0, 255
+sw $t1, 128($fp)
+lw $t0, 128($fp)
+lw $t1, 120($fp)
+sb $t0, 0($t1)
+addiu $t0, $fp, 21
+sw $t0, 132($fp)
+addiu $t0, $fp, 76
+sw $t0, 136($fp)
+lw $t0, 136($fp)
+lw $t1, 0($t0)
+sw $t1, 140($fp)
+lw $t0, 132($fp)
+lw $t1, 140($fp)
+addu $t2, $t0, $t1
+sw $t2, 144($fp)
+addiu $t0, $fp, 8
+sw $t0, 148($fp)
+addiu $t0, $fp, 76
+sw $t0, 152($fp)
+lw $t0, 152($fp)
+lw $t1, 0($t0)
+sw $t1, 156($fp)
+lw $t0, 148($fp)
+lw $t1, 156($fp)
+addu $t2, $t0, $t1
+sw $t2, 160($fp)
+lw $t0, 160($fp)
+lbu $t1, 0($t0)
+sw $t1, 164($fp)
+addiu $sp, $sp, -8
+lw $t0, 164($fp)
+sw $t0, 0($sp)
+jal fn_toUpper
+nop
+addiu $sp, $sp, 8
+sw $v0, 168($fp)
+lw $t0, 168($fp)
+andi $t1, $t0, 255
+sw $t1, 172($fp)
+lw $t0, 172($fp)
+lw $t1, 144($fp)
+sb $t0, 0($t1)
+addiu $t0, $fp, 84
+sw $t0, 176($fp)
+addiu $t0, $fp, 8
+sw $t0, 180($fp)
+addiu $t0, $fp, 76
+sw $t0, 184($fp)
+lw $t0, 184($fp)
+lw $t1, 0($t0)
+sw $t1, 188($fp)
+lw $t0, 180($fp)
+lw $t1, 188($fp)
+addu $t2, $t0, $t1
+sw $t2, 192($fp)
+lw $t0, 192($fp)
+lbu $t1, 0($t0)
+sw $t1, 196($fp)
+addiu $sp, $sp, -8
+lw $t0, 196($fp)
+sw $t0, 0($sp)
+jal fn_classify
+nop
+addiu $sp, $sp, 8
+sw $v0, 200($fp)
+lw $t0, 200($fp)
+lw $t1, 176($fp)
+sw $t0, 0($t1)
+addiu $t0, $fp, 36
+sw $t0, 204($fp)
+addiu $t0, $fp, 84
+sw $t0, 208($fp)
+lw $t0, 208($fp)
+lw $t1, 0($t0)
+sw $t1, 212($fp)
+lw $t0, 204($fp)
+lw $t1, 212($fp)
+sll $t1, $t1, 2
+addu $t2, $t0, $t1
+sw $t2, 216($fp)
+addiu $t0, $fp, 36
+sw $t0, 220($fp)
+addiu $t0, $fp, 84
+sw $t0, 224($fp)
+lw $t0, 224($fp)
+lw $t1, 0($t0)
+sw $t1, 228($fp)
+lw $t0, 220($fp)
+lw $t1, 228($fp)
+sll $t1, $t1, 2
+addu $t2, $t0, $t1
+sw $t2, 232($fp)
+lw $t0, 232($fp)
+lw $t1, 0($t0)
+sw $t1, 236($fp)
+lw $t0, 236($fp)
+li $t1, 1
+addu $t2, $t0, $t1
+sw $t2, 240($fp)
+lw $t0, 240($fp)
+lw $t1, 216($fp)
+sw $t0, 0($t1)
+addiu $t0, $fp, 84
+sw $t0, 244($fp)
+lw $t0, 244($fp)
+lw $t1, 0($t0)
+sw $t1, 248($fp)
+lw $t0, 248($fp)
+li $t1, 1
+xor $t2, $t0, $t1
+sltiu $t2, $t2, 1
+sw $t2, 252($fp)
+lw $t0, 252($fp)
+beq $t0, $zero, asm_11
+nop
+j L_20
+nop
+asm_11:
+lw $t0, 248($fp)
+li $t1, 2
+xor $t2, $t0, $t1
+sltiu $t2, $t2, 1
+sw $t2, 256($fp)
+lw $t0, 256($fp)
+beq $t0, $zero, asm_12
+nop
+j L_21
+nop
+asm_12:
+lw $t0, 248($fp)
+li $t1, 3
+xor $t2, $t0, $t1
+sltiu $t2, $t2, 1
+sw $t2, 260($fp)
+lw $t0, 260($fp)
+beq $t0, $zero, asm_13
+nop
+j L_22
+nop
+asm_13:
+j L_23
+nop
+L_20:
+addiu $t0, $fp, 88
+sw $t0, 264($fp)
+addiu $t0, $fp, 88
+sw $t0, 268($fp)
+lw $t0, 268($fp)
+lw $t1, 0($t0)
+sw $t1, 272($fp)
+lw $t0, 272($fp)
+li $t1, 4
+addu $t2, $t0, $t1
+sw $t2, 276($fp)
+lw $t0, 276($fp)
+lw $t1, 264($fp)
+sw $t0, 0($t1)
+j L_19
+nop
+L_21:
+addiu $t0, $fp, 88
+sw $t0, 280($fp)
+addiu $t0, $fp, 88
+sw $t0, 284($fp)
+lw $t0, 284($fp)
+lw $t1, 0($t0)
+sw $t1, 288($fp)
+lw $t0, 288($fp)
+li $t1, 3
+addu $t2, $t0, $t1
+sw $t2, 292($fp)
+lw $t0, 292($fp)
+lw $t1, 280($fp)
+sw $t0, 0($t1)
+j L_19
+nop
+L_22:
+addiu $t0, $fp, 88
+sw $t0, 296($fp)
+addiu $t0, $fp, 88
+sw $t0, 300($fp)
+lw $t0, 300($fp)
+lw $t1, 0($t0)
+sw $t1, 304($fp)
+lw $t0, 304($fp)
+li $t1, 2
+addu $t2, $t0, $t1
+sw $t2, 308($fp)
+lw $t0, 308($fp)
+lw $t1, 296($fp)
+sw $t0, 0($t1)
+j L_19
+nop
+L_23:
+addiu $t0, $fp, 88
+sw $t0, 312($fp)
+addiu $t0, $fp, 88
+sw $t0, 316($fp)
+lw $t0, 316($fp)
+lw $t1, 0($t0)
+sw $t1, 320($fp)
+lw $t0, 320($fp)
+li $t1, 1
+addu $t2, $t0, $t1
+sw $t2, 324($fp)
+lw $t0, 324($fp)
+lw $t1, 312($fp)
+sw $t0, 0($t1)
+L_19:
+addiu $t0, $fp, 76
+sw $t0, 328($fp)
+addiu $t0, $fp, 76
+sw $t0, 332($fp)
+lw $t0, 332($fp)
+lw $t1, 0($t0)
+sw $t1, 336($fp)
+lw $t0, 336($fp)
+li $t1, 1
+addu $t2, $t0, $t1
+sw $t2, 340($fp)
+lw $t0, 340($fp)
+lw $t1, 328($fp)
+sw $t0, 0($t1)
+j L_16
+nop
+L_18:
+addiu $t0, $fp, 8
+sw $t0, 344($fp)
+lw $t0, 344($fp)
+li $t1, 12
+addu $t2, $t0, $t1
+sw $t2, 348($fp)
+li $t0, 0
+lw $t1, 348($fp)
+sb $t0, 0($t1)
+addiu $t0, $fp, 21
+sw $t0, 352($fp)
+lw $t0, 352($fp)
+li $t1, 12
+addu $t2, $t0, $t1
+sw $t2, 356($fp)
+li $t0, 0
+lw $t1, 356($fp)
+sb $t0, 0($t1)
+addiu $t0, $fp, 8
+sw $t0, 360($fp)
+la $a0, str_0
+li $v0, 4
+syscall
+lw $a0, 360($fp)
+li $v0, 4
+syscall
+la $a0, str_1
+li $v0, 4
+syscall
+addiu $t0, $fp, 21
+sw $t0, 364($fp)
+la $a0, str_2
+li $v0, 4
+syscall
+lw $a0, 364($fp)
+li $v0, 4
+syscall
+la $a0, str_3
+li $v0, 4
+syscall
+addiu $t0, $fp, 36
+sw $t0, 368($fp)
+lw $t0, 368($fp)
+li $t1, 1
+sll $t1, $t1, 2
+addu $t2, $t0, $t1
+sw $t2, 372($fp)
+lw $t0, 372($fp)
+lw $t1, 0($t0)
+sw $t1, 376($fp)
+addiu $t0, $fp, 36
+sw $t0, 380($fp)
+lw $t0, 380($fp)
+li $t1, 2
+sll $t1, $t1, 2
+addu $t2, $t0, $t1
+sw $t2, 384($fp)
+lw $t0, 384($fp)
+lw $t1, 0($t0)
+sw $t1, 388($fp)
+addiu $t0, $fp, 36
+sw $t0, 392($fp)
+lw $t0, 392($fp)
+li $t1, 3
+sll $t1, $t1, 2
+addu $t2, $t0, $t1
+sw $t2, 396($fp)
+lw $t0, 396($fp)
+lw $t1, 0($t0)
+sw $t1, 400($fp)
+addiu $t0, $fp, 36
+sw $t0, 404($fp)
+lw $t0, 404($fp)
+li $t1, 4
+sll $t1, $t1, 2
+addu $t2, $t0, $t1
+sw $t2, 408($fp)
+lw $t0, 408($fp)
+lw $t1, 0($t0)
+sw $t1, 412($fp)
+la $a0, str_4
+li $v0, 4
+syscall
+lw $a0, 376($fp)
+li $v0, 1
+syscall
+la $a0, str_5
+li $v0, 4
+syscall
+lw $a0, 388($fp)
+li $v0, 1
+syscall
+la $a0, str_6
+li $v0, 4
+syscall
+lw $a0, 400($fp)
+li $v0, 1
+syscall
+la $a0, str_7
+li $v0, 4
+syscall
+lw $a0, 412($fp)
+li $v0, 1
+syscall
+la $a0, str_8
+li $v0, 4
+syscall
+addiu $t0, $fp, 88
+sw $t0, 416($fp)
+lw $t0, 416($fp)
+lw $t1, 0($t0)
+sw $t1, 420($fp)
+la $a0, str_9
+li $v0, 4
+syscall
+lw $a0, 420($fp)
+li $v0, 1
+syscall
+la $a0, str_10
+li $v0, 4
+syscall
+addiu $t0, $fp, 76
+sw $t0, 424($fp)
+li $t0, 11
+lw $t1, 424($fp)
+sw $t0, 0($t1)
+la $a0, str_11
+li $v0, 4
+syscall
+L_24:
+addiu $t0, $fp, 76
+sw $t0, 428($fp)
+lw $t0, 428($fp)
+lw $t1, 0($t0)
+sw $t1, 432($fp)
+lw $t0, 432($fp)
+li $t1, 0
+slt $t2, $t0, $t1
+xori $t2, $t2, 1
+sw $t2, 436($fp)
+lw $t0, 436($fp)
+beq $t0, $zero, asm_14
+nop
+j L_25
+nop
+asm_14:
+j L_26
+nop
+L_25:
+addiu $t0, $fp, 21
+sw $t0, 440($fp)
+addiu $t0, $fp, 76
+sw $t0, 444($fp)
+lw $t0, 444($fp)
+lw $t1, 0($t0)
+sw $t1, 448($fp)
+lw $t0, 440($fp)
+lw $t1, 448($fp)
+addu $t2, $t0, $t1
+sw $t2, 452($fp)
+lw $t0, 452($fp)
+lbu $t1, 0($t0)
+sw $t1, 456($fp)
+lw $a0, 456($fp)
+li $v0, 11
+syscall
+addiu $t0, $fp, 76
+sw $t0, 460($fp)
+addiu $t0, $fp, 76
+sw $t0, 464($fp)
+lw $t0, 464($fp)
+lw $t1, 0($t0)
+sw $t1, 468($fp)
+lw $t0, 468($fp)
+li $t1, 1
+subu $t2, $t0, $t1
+sw $t2, 472($fp)
+lw $t0, 472($fp)
+lw $t1, 460($fp)
+sw $t0, 0($t1)
+j L_24
+nop
+L_26:
+la $a0, str_12
+li $v0, 4
+syscall
+li $v0, 0
+j exit_main
+nop
+li $v0, 0
+j exit_main
+nop
+exit_main:
+move $sp, $fp
+lw $ra, 4($sp)
+lw $t9, 0($sp)
+addiu $sp, $sp, 480
+move $fp, $t9
+jr $ra
+nop

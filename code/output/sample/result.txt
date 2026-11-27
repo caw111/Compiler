@@ -1,0 +1,5 @@
+raw=Az9!bB2?xy7#
+upper=AZ9!BB2?XY7#
+U=2 L=4 D=3 O=3
+score=29
+reverse=#7YX?2BB!9ZA

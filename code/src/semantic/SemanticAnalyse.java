@@ -31,6 +31,21 @@ public class SemanticAnalyse {
         ERROR
     }
 
+    private final Map<AstNode, Symbol> bindings =
+            new IdentityHashMap<>();
+
+    public Symbol getBinding(AstNode node) {
+        Symbol symbol = bindings.get(node);
+
+        if (symbol == null) {
+            throw new IllegalStateException(
+                    "节点没有绑定符号：" + node.getName()
+            );
+        }
+
+        return symbol;
+    }
+
     // 记录错误
     public void report(Token token, String code) {
         errorController.addError(token.getLine() + " " + code + "\n");
@@ -97,6 +112,7 @@ public class SemanticAnalyse {
             return ExprType.ERROR;
         }
         FuncSymbol funcSymbol = (FuncSymbol) symbol;
+        bindings.put(node, symbol);
 
         List<SymbolType> formalTypes = funcSymbol.getList();
 
@@ -297,6 +313,7 @@ public class SemanticAnalyse {
         SymbolType symbolType = getType(isConstant, false, type, isArray);
         Symbol symbol = new Symbol(symbolName, symbolType, level, scopeId);
         declare(symbol, token);
+        bindings.put(node, symbol);
 
         for (AstNode child : node.getChildren()) {
             if ("<ConstInitVal>".equals(child.getName())) {
@@ -368,6 +385,9 @@ public class SemanticAnalyse {
         SymbolType symbolType = getType(false, isStatic, type, isArray);
         Symbol symbol = new Symbol(symbolName, symbolType, level, scopeId);
         declare(symbol, token);
+
+        // node 就是当前 VarDef。
+        bindings.put(node, symbol);
 
         // 登记当前变量后，再检查初始化表达式
         for (AstNode child : node.getChildren()) {
@@ -445,6 +465,7 @@ public class SemanticAnalyse {
                 symbolName, symbolType, level, scopeId, paramTypes, variableType(getFuncType(type))
         );
         declare(funcSymbol, token);
+        bindings.put(node, funcSymbol);
 
         // 4. 进入函数作用域
         ExprType previousType = currentExprType;
@@ -566,6 +587,7 @@ public class SemanticAnalyse {
         SymbolType symbolType = getType(false, false, btype, isArray);
         Symbol symbol = new Symbol(symbolName, symbolType, level, scopeId);
         declare(symbol, token);
+        bindings.put(node, symbol);
         return symbolType;
     }
 
@@ -595,6 +617,7 @@ public class SemanticAnalyse {
         List<SymbolType> paramTypes = new ArrayList<>();
         Symbol symbol = new FuncSymbol(symbolName, symbolType, level, scopeId, paramTypes, ExprType.INT);
         declare(symbol, token);
+        bindings.put(node, symbol);
 
         ExprType previousType = currentExprType;
         currentExprType = ExprType.INT;
@@ -727,6 +750,9 @@ public class SemanticAnalyse {
             report(token, "e");
             return ExprType.ERROR;
         }
+
+        // IR 阶段沿用本次查找结果，避免离开作用域后重新按名字查找。
+        bindings.put(node, symbol);
 
         ExprType type = variableType(symbol.getSymbolType());
 
