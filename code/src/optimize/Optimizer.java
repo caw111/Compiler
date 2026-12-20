@@ -8,33 +8,40 @@ import static IRGenerator.IRExprGenerator.Operator.*;
 public final class Optimizer {
     public List<Quad> optimize(IrModule module) {
         List<Quad> code = promote(module, module.instructions);
-        // 从叶子向上展开，限制层数及单个调用点的增长。
+        // 函数内联
         for (int round = 0; round < 3; round++) {
             List<Quad> expanded = inlineLeaves(code, module);
             if (expanded == code) break;
             code = expanded;
         }
-        // 内联后再看一次实际调用图。只在 main 中读写的全局量不必再保留内存访问。
+        // 删除死函数，再次标量优化
         code = promote(module, liveFunctions(code));
         Products products = new Products(code);
         Set<Value> pure = pureFunctions(code);
+        // 查找纯函数，放入recursive中
         Set<Value> recursive = new HashSet<>();
         Value owner = null;
         for (Quad q : code) {
             if (q.operator() == FUNC) owner = q.result();
             if (q.operator() == CALL && pure.contains(owner) && owner.equals(q.left())) recursive.add(owner);
         }
+        // 提取出单个函数
         List<Quad> reduced = new ArrayList<>();
         for (int i = 0; i < code.size();) {
             int end = i;
             while (code.get(end).operator() != END) end++;
+            // 进行局部优化
             List<Quad> body = simplify(code.subList(i, end + 1), pure);
+            // 删除不可达代码，连乘优化，复制传播，死代码删除
             body = eliminateDead(forwardCopies(products.run(reachable(body))));
+            // 循环内递归函数调用缓存
             cacheLoopCalls(body, recursive);
             reduced.addAll(body);
             i = end + 1;
         }
+        // 分支函数内联，删除死代码，标量提升
         reduced = promote(module, liveFunctions(new BranchInliner(module).run(reduced)));
+        // 循环优化
         Loops loops = new Loops(reduced, module);
         List<Quad> result = new ArrayList<>();
         for (int i = 0; i < reduced.size();) {

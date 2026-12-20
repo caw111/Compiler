@@ -27,6 +27,7 @@ final class Loops {
         Map<Value, Integer> starts = new HashMap<>();
         for (int i = 0; i < code.size(); i++) {
             Quad q = code.get(i);
+
             if (q.operator() == LABEL && removedExits.remove(q.result())) continue;
             if (q.operator() == LABEL) starts.put(q.result(), result.size());
             Integer start = starts.get(q.result());
