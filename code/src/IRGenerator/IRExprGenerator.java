@@ -22,10 +22,10 @@ public class IRExprGenerator {
     public record Function(String name) implements Value {}
 
     public enum Operator {
-        ADD, SUB, MUL, DIV, MOD, EQ, NE, LT, LE, GT, GE, TRUNC8,
+        ADD, SUB, MUL, DIV, MOD, EQ, NE, LT, LE, GT, GE, TRUNC8, COPY, MASK, TRIANGLE,
         LABEL, JUMP, BRNZ, ALLOC, ADDR, INDEX1, INDEX4,
         LOAD, LOAD8, STORE, STORE8, ZERO,
-        FUNC, END, PARAM, ARG, CALL, RET,
+        FUNC, END, PARAM, ARG, CALL, MEMO_CALL, RET,
         READ_INT, READ_CHAR, READ_STRING, PRINT_INT, PRINT_CHAR, PRINT_STRING
     }
 
@@ -469,6 +469,78 @@ public class IRExprGenerator {
             text.append(c);
         }
         return text.toString();
+    }
+
+    // 课堂展示用三地址形式；printIr 仍提供原始四元式，便于逐条定位。
+    public String listing(List<Quad> code) {
+        StringBuilder text = new StringBuilder();
+        for (ObjectInfo info : module.objects.values()) {
+            if (!info.global()) continue;
+            String name = format(new Variable(info.symbol()));
+            text.append(declaration(info));
+            if (!info.array()) text.append(" = ").append(info.initial().get(0));
+            text.append('\n');
+            if (info.array()) for (int i = 0; i < info.length(); i++)
+                if (info.initial().get(i) != 0)
+                    text.append(name).append('[').append(i).append("] = ").append(info.initial().get(i)).append('\n');
+        }
+        module.strings.forEach((name, value) -> text.append("string ").append(name).append(" = \"")
+                .append(value.replace("\\", "\\\\").replace("\"", "\\\"").replace("\n", "\\n")
+                        .replace("\r", "\\r").replace("\t", "\\t").replace("\0", "\\0")).append("\"\n"));
+        for (Quad q : code) {
+            String a = format(q.left()), b = format(q.right()), z = format(q.result());
+            String line = switch (q.operator()) {
+                case FUNC -> {
+                    FunctionInfo f = module.functions.get(((Function) q.result()).name());
+                    yield "\n" + (f.returnsVoid() ? "void " : f.returnsChar() ? "char " : "int ") + z + "()";
+                }
+                case PARAM, ALLOC -> {
+                    ObjectInfo info = module.objects.get(((Variable) q.result()).symbol());
+                    yield info.global() ? "# local copy of " + z : declaration(info);
+                }
+                case END -> "end " + z;
+                case COPY -> z + " = " + a;
+                case ADDR -> z + " = &" + a;
+                case INDEX1, INDEX4 -> z + " = &" + a + "[" + b + "]" + (q.operator() == Operator.INDEX4 ? "  # int" : "  # char");
+                case LOAD, LOAD8 -> z + " = *" + (q.right() == null ? a : "(" + a + " + " + b + ")")
+                        + (q.operator() == Operator.LOAD8 ? "  # u8" : "  # i32");
+                case STORE, STORE8 -> "*" + (q.result() == null ? b : "(" + b + " + " + z + ")")
+                        + " = " + a + (q.operator() == Operator.STORE8 ? "  # u8" : "  # i32");
+                case MASK -> z + " = " + a + " & " + b;
+                case TRIANGLE -> z + " = u64(" + a + ") * (" + a + " - 1) / 2  # low 32 bits";
+                case ZERO -> "memzero " + a + ", " + b;
+                case TRUNC8 -> z + " = " + a + " & 255";
+                case ARG -> "push " + a;
+                case CALL, MEMO_CALL -> "call " + a + (q.operator() == Operator.MEMO_CALL ? "  # memoized" : "")
+                        + (q.result() == null ? "" : "\n" + z + " = RET");
+                case RET -> q.left() == null ? "ret" : "ret " + a;
+                case LABEL -> z + ":";
+                case JUMP -> "goto " + z;
+                case BRNZ -> "if " + a + " != 0 goto " + z;
+                case READ_INT, READ_CHAR -> (q.result() == null ? "" : z + " = ")
+                        + (q.operator() == Operator.READ_INT ? "get_int()" : "get_char()");
+                case READ_STRING -> "get_string(" + a + ", " + b + ")";
+                case PRINT_INT, PRINT_CHAR, PRINT_STRING -> q.operator().name().toLowerCase(Locale.ROOT) + "(" + a + ")";
+                default -> z + " = " + a + " " + infix(q.operator()) + " " + b;
+            };
+            text.append(line).append('\n');
+        }
+        return text.toString();
+    }
+
+    private static String declaration(ObjectInfo info) {
+        boolean constant = info.symbol().getSymbolType().name().startsWith("Const");
+        return (info.parameter() ? "para " : info.array() ? "arr " : constant ? "const " : "var ")
+                + (info.bytes() ? "char " : "int ") + format(new Variable(info.symbol()))
+                + (info.array() ? info.parameter() ? "[]" : "[" + info.length() + "]" : "");
+    }
+
+    private static String infix(Operator op) {
+        return switch (op) {
+            case ADD -> "+"; case SUB -> "-"; case MUL -> "*"; case DIV -> "/"; case MOD -> "%";
+            case EQ -> "=="; case NE -> "!="; case LT -> "<"; case LE -> "<="; case GT -> ">"; case GE -> ">=";
+            default -> throw new IllegalArgumentException("未知二元运算 " + op);
+        };
     }
 
     public String printIr() { return printIr(module.instructions); }

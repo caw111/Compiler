@@ -1,0 +1,669 @@
+.data
+.align 2
+obj_1_d:
+.space 4
+.align 2
+obj_1_specialization_salt:
+.space 4
+.align 2
+obj_1_temp:
+.space 400
+.align 2
+obj_1_a:
+.space 400
+.align 2
+obj_1_b:
+.space 400
+.align 2
+obj_1_c:
+.space 400
+str_0:
+.byte 58, 0
+str_1:
+.byte 32, 0
+str_2:
+.byte 10, 0
+.text
+.globl main
+main:
+jal fn_main
+li $v0, 10
+syscall
+fn_dynamic_value:
+move $t4, $a0
+la $t3, obj_1_specialization_salt
+lw $t3, 0($t3)
+addu $t3, $t4, $t3
+move $v0, $t3
+exit_dynamic_value:
+jr $ra
+fn_super_getarray:
+move $t7, $a0
+li $v0, 5
+syscall
+move $t6, $v0
+li $t3, 0
+L_0:
+slt $t4, $t3, $t6
+beq $t4, $zero, L_2
+L_1:
+sll $t1, $t3, 2
+addu $t4, $t7, $t1
+li $v0, 5
+syscall
+move $t5, $v0
+sw $t5, 0($t4)
+addiu $t3, $t3, 1
+j L_0
+L_2:
+move $v0, $t6
+exit_super_getarray:
+jr $ra
+fn_super_putarray:
+move $t5, $a0
+move $t6, $a1
+move $a0, $t5
+li $v0, 1
+syscall
+la $a0, str_0
+li $v0, 4
+syscall
+li $t3, 0
+L_3:
+slt $t4, $t3, $t5
+beq $t4, $zero, L_5
+L_4:
+sll $t1, $t3, 2
+addu $t4, $t6, $t1
+lw $t4, 0($t4)
+la $a0, str_1
+li $v0, 4
+syscall
+move $a0, $t4
+li $v0, 1
+syscall
+addiu $t3, $t3, 1
+j L_3
+L_5:
+la $a0, str_2
+li $v0, 4
+syscall
+exit_super_putarray:
+jr $ra
+fn_multiply:
+addiu $sp, $sp, -16
+sw $ra, 0($sp)
+sw $s0, 4($sp)
+sw $s1, 8($sp)
+move $s1, $a0
+move $s0, $a1
+bne $s0, $zero, L_7
+L_6:
+li $v0, 0
+j exit_multiply
+L_7:
+L_8:
+li $t1, 1
+bne $s0, $t1, L_10
+L_9:
+li $t1, -1985068920
+mult $s1, $t1
+mfhi $t2
+addu $t2, $t2, $s1
+sra $t2, $t2, 29
+srl $t1, $s1, 31
+addu $t2, $t2, $t1
+li $t1, 998244353
+mult $t2, $t1
+mflo $t2
+subu $t3, $s1, $t2
+move $v0, $t3
+j exit_multiply
+L_10:
+L_11:
+srl $t1, $s0, 31
+addu $t2, $s0, $t1
+sra $t2, $t2, 1
+move $t3, $t2
+move $a0, $s1
+move $a1, $t3
+jal fn_multiply
+move $t3, $v0
+addu $t3, $t3, $t3
+li $t1, -1985068920
+mult $t3, $t1
+mfhi $t2
+addu $t2, $t2, $t3
+sra $t2, $t2, 29
+srl $t1, $t3, 31
+addu $t2, $t2, $t1
+li $t1, 998244353
+mult $t2, $t1
+mflo $t2
+subu $t3, $t3, $t2
+move $t4, $t3
+srl $t1, $s0, 31
+addu $t2, $s0, $t1
+andi $t2, $t2, 1
+subu $t3, $t2, $t1
+li $t1, 1
+bne $t3, $t1, L_13
+L_12:
+addu $t3, $t4, $s1
+li $t1, -1985068920
+mult $t3, $t1
+mfhi $t2
+addu $t2, $t2, $t3
+sra $t2, $t2, 29
+srl $t1, $t3, 31
+addu $t2, $t2, $t1
+li $t1, 998244353
+mult $t2, $t1
+mflo $t2
+subu $t3, $t3, $t2
+move $v0, $t3
+j exit_multiply
+L_13:
+move $v0, $t4
+exit_multiply:
+lw $ra, 0($sp)
+lw $s0, 4($sp)
+lw $s1, 8($sp)
+addiu $sp, $sp, 16
+jr $ra
+fn_power:
+addiu $sp, $sp, -16
+sw $ra, 0($sp)
+sw $s0, 4($sp)
+sw $s1, 8($sp)
+move $s1, $a0
+move $s0, $a1
+bne $s0, $zero, L_16
+L_15:
+li $v0, 1
+j exit_power
+L_16:
+L_17:
+srl $t1, $s0, 31
+addu $t2, $s0, $t1
+sra $t2, $t2, 1
+move $t3, $t2
+move $a0, $s1
+move $a1, $t3
+jal fn_power
+move $t3, $v0
+move $a0, $t3
+move $a1, $t3
+jal fn_multiply
+move $t3, $v0
+move $t4, $t3
+srl $t1, $s0, 31
+addu $t2, $s0, $t1
+andi $t2, $t2, 1
+subu $t3, $t2, $t1
+li $t1, 1
+bne $t3, $t1, L_19
+L_18:
+move $a0, $t4
+move $a1, $s1
+jal fn_multiply
+move $t3, $v0
+move $v0, $t3
+j exit_power
+L_19:
+move $v0, $t4
+exit_power:
+lw $ra, 0($sp)
+lw $s0, 4($sp)
+lw $s1, 8($sp)
+addiu $sp, $sp, 16
+jr $ra
+fn_MemMove:
+addiu $sp, $sp, -8
+sw $s0, 0($sp)
+move $t6, $a0
+move $t7, $a1
+move $t9, $a2
+move $s0, $a3
+li $t3, 0
+L_21:
+slt $t4, $t3, $s0
+beq $t4, $zero, L_23
+L_22:
+addu $t4, $t7, $t3
+sll $t1, $t4, 2
+addu $t5, $t6, $t1
+sll $t1, $t3, 2
+addu $t4, $t9, $t1
+lw $t4, 0($t4)
+sw $t4, 0($t5)
+addiu $t3, $t3, 1
+j L_21
+L_23:
+move $v0, $t3
+exit_MemMove:
+lw $s0, 0($sp)
+addiu $sp, $sp, 8
+jr $ra
+fn_fft:
+addiu $sp, $sp, -80
+sw $zero, 0($sp)
+sw $zero, 16($sp)
+sw $ra, 32($sp)
+sw $s0, 36($sp)
+sw $s1, 40($sp)
+sw $s2, 44($sp)
+sw $s3, 48($sp)
+sw $s4, 52($sp)
+sw $s5, 56($sp)
+sw $s6, 60($sp)
+sw $s7, 64($sp)
+move $s5, $a0
+move $s7, $a1
+move $s6, $a2
+sw $a3, 68($sp)
+li $t1, 1
+bne $s6, $t1, L_25
+L_24:
+li $v0, 1
+j exit_fft
+L_25:
+L_26:
+li $s0, 0
+L_27:
+slt $t3, $s0, $s6
+beq $t3, $zero, L_29
+L_28:
+srl $t1, $s0, 31
+addu $t2, $s0, $t1
+andi $t2, $t2, 1
+subu $t3, $t2, $t1
+bne $t3, $zero, L_31
+L_30:
+la $t3, obj_1_temp
+srl $t1, $s0, 31
+addu $t2, $s0, $t1
+sra $t2, $t2, 1
+move $t4, $t2
+sll $t1, $t4, 2
+addu $t4, $t3, $t1
+addu $t3, $s0, $s7
+sll $t1, $t3, 2
+addu $t3, $s5, $t1
+lw $t3, 0($t3)
+sw $t3, 0($t4)
+j L_32
+L_31:
+la $t5, obj_1_temp
+srl $t1, $s6, 31
+addu $t2, $s6, $t1
+sra $t2, $t2, 1
+move $t3, $t2
+srl $t1, $s0, 31
+addu $t2, $s0, $t1
+sra $t2, $t2, 1
+move $t4, $t2
+addu $t3, $t3, $t4
+sll $t1, $t3, 2
+addu $t4, $t5, $t1
+addu $t3, $s0, $s7
+sll $t1, $t3, 2
+addu $t3, $s5, $t1
+lw $t3, 0($t3)
+sw $t3, 0($t4)
+L_32:
+addiu $t3, $s0, 1
+move $s0, $t3
+j L_27
+L_29:
+la $t3, obj_1_temp
+move $a0, $s5
+move $a1, $s7
+move $a2, $t3
+move $a3, $s6
+jal fn_MemMove
+srl $t1, $s6, 31
+addu $t2, $s6, $t1
+sra $t2, $t2, 1
+move $s0, $t2
+lw $a0, 68($sp)
+lw $a1, 68($sp)
+jal fn_multiply
+move $s1, $v0
+move $a0, $s5
+move $a1, $s7
+move $a2, $s0
+move $a3, $s1
+jal fn_fft
+addu $t3, $s7, $s0
+move $a0, $s5
+move $a1, $t3
+move $a2, $s0
+move $a3, $s1
+jal fn_fft
+li $s0, 0
+li $s4, 1
+L_33:
+srl $t1, $s6, 31
+addu $t2, $s6, $t1
+sra $t2, $t2, 1
+move $t3, $t2
+slt $t3, $s0, $t3
+beq $t3, $zero, L_35
+L_34:
+addu $t3, $s7, $s0
+sll $t1, $t3, 2
+addu $s1, $s5, $t1
+lw $s2, 0($s1)
+srl $t1, $s6, 31
+addu $t2, $s6, $t1
+sra $t2, $t2, 1
+move $t4, $t2
+addu $t3, $t3, $t4
+sll $t1, $t3, 2
+addu $s3, $s5, $t1
+lw $t3, 0($s3)
+move $a0, $s4
+move $a1, $t3
+lw $t0, 0($sp)
+beq $t0, $zero, asm_0
+lw $t0, 8($sp)
+bne $t0, $a0, asm_0
+lw $t0, 12($sp)
+bne $t0, $a1, asm_0
+lw $v0, 4($sp)
+j asm_1
+asm_0:
+sw $a0, 8($sp)
+sw $a1, 12($sp)
+jal fn_multiply
+sw $v0, 4($sp)
+li $t0, 1
+sw $t0, 0($sp)
+asm_1:
+move $t3, $v0
+addu $t4, $s2, $t3
+li $t1, -1985068920
+mult $t4, $t1
+mfhi $t2
+addu $t2, $t2, $t4
+sra $t2, $t2, 29
+srl $t1, $t4, 31
+addu $t2, $t2, $t1
+li $t1, 998244353
+mult $t2, $t1
+mflo $t2
+subu $t4, $t4, $t2
+sw $t4, 0($s1)
+subu $t3, $s2, $t3
+li $t1, 998244353
+addu $t3, $t3, $t1
+li $t1, -1985068920
+mult $t3, $t1
+mfhi $t2
+addu $t2, $t2, $t3
+sra $t2, $t2, 29
+srl $t1, $t3, 31
+addu $t2, $t2, $t1
+li $t1, 998244353
+mult $t2, $t1
+mflo $t2
+subu $t3, $t3, $t2
+sw $t3, 0($s3)
+move $a0, $s4
+lw $a1, 68($sp)
+lw $t0, 16($sp)
+beq $t0, $zero, asm_2
+lw $t0, 24($sp)
+bne $t0, $a0, asm_2
+lw $t0, 28($sp)
+bne $t0, $a1, asm_2
+lw $v0, 20($sp)
+j asm_3
+asm_2:
+sw $a0, 24($sp)
+sw $a1, 28($sp)
+jal fn_multiply
+sw $v0, 20($sp)
+li $t0, 1
+sw $t0, 16($sp)
+asm_3:
+move $t3, $v0
+move $s4, $t3
+addiu $t3, $s0, 1
+move $s0, $t3
+j L_33
+L_35:
+li $v0, 0
+exit_fft:
+lw $ra, 32($sp)
+lw $s0, 36($sp)
+lw $s1, 40($sp)
+lw $s2, 44($sp)
+lw $s3, 48($sp)
+lw $s4, 52($sp)
+lw $s5, 56($sp)
+lw $s6, 60($sp)
+lw $s7, 64($sp)
+addiu $sp, $sp, 80
+jr $ra
+fn_main:
+addiu $sp, $sp, -88
+sw $zero, 0($sp)
+sw $zero, 16($sp)
+sw $zero, 32($sp)
+sw $ra, 48($sp)
+sw $s0, 52($sp)
+sw $s1, 56($sp)
+sw $s2, 60($sp)
+sw $s3, 64($sp)
+sw $s4, 68($sp)
+sw $s5, 72($sp)
+sw $s6, 76($sp)
+sw $s7, 80($sp)
+la $t3, obj_1_a
+move $a0, $t3
+jal fn_super_getarray
+move $s0, $v0
+move $s6, $s0
+la $t3, obj_1_b
+move $a0, $t3
+jal fn_super_getarray
+move $t3, $v0
+move $s5, $t3
+la $t5, obj_1_specialization_salt
+addu $t4, $s0, $t3
+subu $t4, $t4, $s0
+subu $t3, $t4, $t3
+sw $t3, 0($t5)
+la $t3, obj_1_d
+li $t0, 1
+sw $t0, 0($t3)
+L_36:
+la $t3, obj_1_d
+lw $t4, 0($t3)
+addu $t3, $s6, $s5
+addiu $t3, $t3, -1
+slt $t3, $t4, $t3
+beq $t3, $zero, L_38
+L_37:
+la $t3, obj_1_d
+lw $t4, 0($t3)
+sll $t4, $t4, 1
+sw $t4, 0($t3)
+j L_36
+L_38:
+li $a0, 0
+jal fn_dynamic_value
+move $s2, $v0
+sw $s2, 84($sp)
+li $a0, 3
+jal fn_dynamic_value
+move $s1, $v0
+move $s7, $s1
+la $s3, obj_1_a
+la $s0, obj_1_d
+lw $s4, 0($s0)
+lw $t3, 0($s0)
+li $t0, 998244352
+div $t0, $t3
+mflo $t3
+move $a0, $s1
+move $a1, $t3
+jal fn_power
+move $t3, $v0
+move $a0, $s3
+move $a1, $s2
+move $a2, $s4
+move $a3, $t3
+jal fn_fft
+la $s3, obj_1_b
+lw $s4, 0($s0)
+lw $t3, 0($s0)
+li $t0, 998244352
+div $t0, $t3
+mflo $t3
+move $a0, $s1
+move $a1, $t3
+jal fn_power
+move $t3, $v0
+move $a0, $s3
+move $a1, $s2
+move $a2, $s4
+move $a3, $t3
+jal fn_fft
+li $s0, 0
+L_39:
+la $t3, obj_1_d
+lw $t3, 0($t3)
+slt $t3, $s0, $t3
+beq $t3, $zero, L_41
+L_40:
+la $t3, obj_1_a
+sll $t1, $s0, 2
+addu $s1, $t3, $t1
+lw $t4, 0($s1)
+la $t3, obj_1_b
+sll $t1, $s0, 2
+addu $t3, $t3, $t1
+lw $t3, 0($t3)
+move $a0, $t4
+move $a1, $t3
+lw $t0, 0($sp)
+beq $t0, $zero, asm_4
+lw $t0, 8($sp)
+bne $t0, $a0, asm_4
+lw $t0, 12($sp)
+bne $t0, $a1, asm_4
+lw $v0, 4($sp)
+j asm_5
+asm_4:
+sw $a0, 8($sp)
+sw $a1, 12($sp)
+jal fn_multiply
+sw $v0, 4($sp)
+li $t0, 1
+sw $t0, 0($sp)
+asm_5:
+move $t3, $v0
+sw $t3, 0($s1)
+addiu $t3, $s0, 1
+move $s0, $t3
+j L_39
+L_41:
+la $s0, obj_1_a
+la $t3, obj_1_d
+lw $s1, 0($t3)
+lw $t3, 0($t3)
+li $t0, 998244352
+div $t0, $t3
+mflo $t3
+li $t0, 998244352
+subu $t3, $t0, $t3
+move $a0, $s7
+move $a1, $t3
+jal fn_power
+move $t3, $v0
+move $a0, $s0
+lw $a1, 84($sp)
+move $a2, $s1
+move $a3, $t3
+jal fn_fft
+li $s0, 0
+L_42:
+la $t3, obj_1_d
+lw $t3, 0($t3)
+slt $t3, $s0, $t3
+beq $t3, $zero, L_44
+L_43:
+la $t3, obj_1_a
+sll $t1, $s0, 2
+addu $s1, $t3, $t1
+lw $s3, 0($s1)
+la $t3, obj_1_d
+lw $s2, 0($t3)
+li $a0, 998244351
+jal fn_dynamic_value
+move $t3, $v0
+move $a0, $s2
+move $a1, $t3
+lw $t0, 16($sp)
+beq $t0, $zero, asm_6
+lw $t0, 24($sp)
+bne $t0, $a0, asm_6
+lw $t0, 28($sp)
+bne $t0, $a1, asm_6
+lw $v0, 20($sp)
+j asm_7
+asm_6:
+sw $a0, 24($sp)
+sw $a1, 28($sp)
+jal fn_power
+sw $v0, 20($sp)
+li $t0, 1
+sw $t0, 16($sp)
+asm_7:
+move $t3, $v0
+move $a0, $s3
+move $a1, $t3
+lw $t0, 32($sp)
+beq $t0, $zero, asm_8
+lw $t0, 40($sp)
+bne $t0, $a0, asm_8
+lw $t0, 44($sp)
+bne $t0, $a1, asm_8
+lw $v0, 36($sp)
+j asm_9
+asm_8:
+sw $a0, 40($sp)
+sw $a1, 44($sp)
+jal fn_multiply
+sw $v0, 36($sp)
+li $t0, 1
+sw $t0, 32($sp)
+asm_9:
+move $t3, $v0
+sw $t3, 0($s1)
+addiu $t3, $s0, 1
+move $s0, $t3
+j L_42
+L_44:
+addu $t3, $s6, $s5
+addiu $t3, $t3, -1
+la $t4, obj_1_a
+move $a0, $t3
+move $a1, $t4
+jal fn_super_putarray
+li $v0, 0
+exit_main:
+lw $ra, 48($sp)
+lw $s0, 52($sp)
+lw $s1, 56($sp)
+lw $s2, 60($sp)
+lw $s3, 64($sp)
+lw $s4, 68($sp)
+lw $s5, 72($sp)
+lw $s6, 76($sp)
+lw $s7, 80($sp)
+addiu $sp, $sp, 88
+jr $ra

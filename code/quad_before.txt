@@ -1,0 +1,25 @@
+; object a@2 i32[1] local []
+; object b@2 i32[1] local []
+; string str_0 = , 
+; string str_1 = \n
+(FUNC, _, _, @main)
+(ALLOC, _, _, a@2)
+(ADDR, a@2, _, %t0)
+(STORE, 10, %t0, _)
+(ALLOC, _, _, b@2)
+(ADDR, b@2, _, %t1)
+(ADDR, a@2, _, %t2)
+(LOAD, %t2, _, %t3)
+(ADD, %t3, 1, %t4)
+(STORE, %t4, %t1, _)
+(ADDR, a@2, _, %t5)
+(LOAD, %t5, _, %t6)
+(ADDR, b@2, _, %t7)
+(LOAD, %t7, _, %t8)
+(PRINT_INT, %t6, _, _)
+(PRINT_STRING, str_0, _, _)
+(PRINT_INT, %t8, _, _)
+(PRINT_STRING, str_1, _, _)
+(RET, 0, _, _)
+(RET, 0, _, _)
+(END, _, _, @main)

@@ -22,10 +22,10 @@ public class Compiler {
                 throw new IllegalArgumentException("未知选项：" + option);
             }
         }
-        boolean optimized = options.contains("--opt") || options.contains("-O1");
-        if (options.contains("--no-opt") || options.contains("-O0")) optimized = false;
+        boolean optimized = !options.contains("--no-opt") && !options.contains("-O0");
         // 错误源程序不能留下上一次编译成功时的目标文件。
-        for (String name : List.of("mips.txt", "ir.txt", "ir_before.txt", "ir_after.txt")) {
+        for (String name : List.of("mips.txt", "ir.txt", "ir_before.txt", "ir_after.txt",
+                "quad_before.txt", "quad_after.txt")) {
             Files.deleteIfExists(Path.of(name));
         }
         Lexer lexer = new Lexer(Files.readString(Path.of("testfile.txt"), StandardCharsets.UTF_8));
@@ -51,14 +51,19 @@ public class Compiler {
         }
         IRExprGenerator generator = new IRExprGenerator(semantic);
         generator.generate(root);
-        var code = new Optimizer().optimize(generator.getInstructions(), optimized);
+        var before = generator.getInstructions();
+        var after = new Optimizer().optimize(generator.getModule());
+        var code = optimized ? after : before;
+        Files.writeString(Path.of("ir_before.txt"), generator.listing(before), StandardCharsets.UTF_8);
+        Files.writeString(Path.of("ir_after.txt"), generator.listing(after), StandardCharsets.UTF_8);
+        Path quadBefore = Path.of("quad_before.txt");
+        Path quadAfter = Path.of("quad_after.txt");
+        Files.writeString(quadBefore, generator.printIr(before), StandardCharsets.UTF_8);
+        Files.writeString(quadAfter, generator.printIr(after), StandardCharsets.UTF_8);
         if (options.contains("--ir")) {
-            Files.writeString(Path.of("ir_before.txt"), generator.printIr(), StandardCharsets.UTF_8);
-            String after = generator.printIr(code);
-            Files.writeString(Path.of("ir_after.txt"), after, StandardCharsets.UTF_8);
-            Files.writeString(Path.of("ir.txt"), after, StandardCharsets.UTF_8);
+            Files.copy(optimized ? quadAfter : quadBefore, Path.of("ir.txt"));
         }
-        String assembly = new MipsGenerator(generator.getModule(), code).generate();
+        String assembly = new MipsGenerator(generator.getModule(), code, optimized).generate();
         Files.writeString(Path.of("mips.txt"), assembly, StandardCharsets.UTF_8);
     }
 }

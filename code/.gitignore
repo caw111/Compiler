@@ -1,0 +1,3 @@
+# 本地竞速基线、MARS 统计和临时 class 文件
+/.race/
+/tests/__pycache__/

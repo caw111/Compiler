@@ -1,0 +1,728 @@
+var int d@1 = 0
+var int specialization_salt@1 = 0
+arr int temp@1[100]
+arr int a@1[100]
+arr int b@1[100]
+arr int c@1[100]
+string str_0 = ":"
+string str_1 = " "
+string str_2 = "\n"
+
+int @dynamic_value()
+para int value@2
+%t0 = &value@2
+%t1 = *%t0  # i32
+%t2 = &specialization_salt@1
+%t3 = *%t2  # i32
+%t4 = %t1 + %t3
+ret %t4
+ret 0
+end @dynamic_value
+
+int @super_getarray()
+para int a@3[]
+var int n@3
+%t5 = &n@3
+%t6 = get_int()
+*%t5 = %t6  # i32
+var int i@3
+%t7 = &i@3
+*%t7 = 0  # i32
+L_0:
+%t8 = &i@3
+%t9 = *%t8  # i32
+%t10 = &n@3
+%t11 = *%t10  # i32
+%t12 = %t9 < %t11
+if %t12 != 0 goto L_1
+goto L_2
+L_1:
+%t13 = &a@3
+%t14 = &i@3
+%t15 = *%t14  # i32
+%t16 = &%t13[%t15]  # int
+%t17 = get_int()
+*%t16 = %t17  # i32
+%t18 = &i@3
+%t19 = &i@3
+%t20 = *%t19  # i32
+%t21 = %t20 + 1
+*%t18 = %t21  # i32
+goto L_0
+L_2:
+%t22 = &n@3
+%t23 = *%t22  # i32
+ret %t23
+ret 0
+end @super_getarray
+
+void @super_putarray()
+para int n@7
+para int a@7[]
+%t24 = &n@7
+%t25 = *%t24  # i32
+print_int(%t25)
+print_string(str_0)
+var int i@7
+%t26 = &i@7
+*%t26 = 0  # i32
+L_3:
+%t27 = &i@7
+%t28 = *%t27  # i32
+%t29 = &n@7
+%t30 = *%t29  # i32
+%t31 = %t28 < %t30
+if %t31 != 0 goto L_4
+goto L_5
+L_4:
+%t32 = &a@7
+%t33 = &i@7
+%t34 = *%t33  # i32
+%t35 = &%t32[%t34]  # int
+%t36 = *%t35  # i32
+print_string(str_1)
+print_int(%t36)
+%t37 = &i@7
+%t38 = &i@7
+%t39 = *%t38  # i32
+%t40 = %t39 + 1
+*%t37 = %t40  # i32
+goto L_3
+L_5:
+print_string(str_2)
+ret
+end @super_putarray
+
+int @multiply()
+para int a@11
+para int b@11
+%t41 = &b@11
+%t42 = *%t41  # i32
+%t43 = %t42 == 0
+if %t43 != 0 goto L_6
+goto L_7
+L_6:
+ret 0
+goto L_8
+L_7:
+L_8:
+%t44 = &b@11
+%t45 = *%t44  # i32
+%t46 = %t45 == 1
+if %t46 != 0 goto L_9
+goto L_10
+L_9:
+%t47 = &a@11
+%t48 = *%t47  # i32
+%t49 = %t48 % 998244353
+ret %t49
+goto L_11
+L_10:
+L_11:
+var int cur@11
+%t50 = &cur@11
+%t51 = &a@11
+%t52 = *%t51  # i32
+%t53 = &b@11
+%t54 = *%t53  # i32
+%t55 = %t54 / 2
+push %t52
+push %t55
+call @multiply
+%t56 = RET
+*%t50 = %t56  # i32
+%t57 = &cur@11
+%t58 = &cur@11
+%t59 = *%t58  # i32
+%t60 = &cur@11
+%t61 = *%t60  # i32
+%t62 = %t59 + %t61
+%t63 = %t62 % 998244353
+*%t57 = %t63  # i32
+%t64 = &b@11
+%t65 = *%t64  # i32
+%t66 = %t65 % 2
+%t67 = %t66 == 1
+if %t67 != 0 goto L_12
+goto L_13
+L_12:
+%t68 = &cur@11
+%t69 = *%t68  # i32
+%t70 = &a@11
+%t71 = *%t70  # i32
+%t72 = %t69 + %t71
+%t73 = %t72 % 998244353
+ret %t73
+goto L_14
+L_13:
+%t74 = &cur@11
+%t75 = *%t74  # i32
+ret %t75
+L_14:
+ret 0
+ret 0
+end @multiply
+
+int @power()
+para int a@16
+para int b@16
+%t76 = &b@16
+%t77 = *%t76  # i32
+%t78 = %t77 == 0
+if %t78 != 0 goto L_15
+goto L_16
+L_15:
+ret 1
+goto L_17
+L_16:
+L_17:
+var int cur@16
+%t79 = &cur@16
+%t80 = &a@16
+%t81 = *%t80  # i32
+%t82 = &b@16
+%t83 = *%t82  # i32
+%t84 = %t83 / 2
+push %t81
+push %t84
+call @power
+%t85 = RET
+*%t79 = %t85  # i32
+%t86 = &cur@16
+%t87 = &cur@16
+%t88 = *%t87  # i32
+%t89 = &cur@16
+%t90 = *%t89  # i32
+push %t88
+push %t90
+call @multiply
+%t91 = RET
+*%t86 = %t91  # i32
+%t92 = &b@16
+%t93 = *%t92  # i32
+%t94 = %t93 % 2
+%t95 = %t94 == 1
+if %t95 != 0 goto L_18
+goto L_19
+L_18:
+%t96 = &cur@16
+%t97 = *%t96  # i32
+%t98 = &a@16
+%t99 = *%t98  # i32
+push %t97
+push %t99
+call @multiply
+%t100 = RET
+ret %t100
+goto L_20
+L_19:
+%t101 = &cur@16
+%t102 = *%t101  # i32
+ret %t102
+L_20:
+ret 0
+ret 0
+end @power
+
+int @MemMove()
+para int dst@20[]
+para int dst_pos@20
+para int src@20[]
+para int len@20
+var int i@20
+%t103 = &i@20
+*%t103 = 0  # i32
+L_21:
+%t104 = &i@20
+%t105 = *%t104  # i32
+%t106 = &len@20
+%t107 = *%t106  # i32
+%t108 = %t105 < %t107
+if %t108 != 0 goto L_22
+goto L_23
+L_22:
+%t109 = &dst@20
+%t110 = &dst_pos@20
+%t111 = *%t110  # i32
+%t112 = &i@20
+%t113 = *%t112  # i32
+%t114 = %t111 + %t113
+%t115 = &%t109[%t114]  # int
+%t116 = &src@20
+%t117 = &i@20
+%t118 = *%t117  # i32
+%t119 = &%t116[%t118]  # int
+%t120 = *%t119  # i32
+*%t115 = %t120  # i32
+%t121 = &i@20
+%t122 = &i@20
+%t123 = *%t122  # i32
+%t124 = %t123 + 1
+*%t121 = %t124  # i32
+goto L_21
+L_23:
+%t125 = &i@20
+%t126 = *%t125  # i32
+ret %t126
+ret 0
+end @MemMove
+
+int @fft()
+para int arr@22[]
+para int begin_pos@22
+para int n@22
+para int w@22
+%t127 = &n@22
+%t128 = *%t127  # i32
+%t129 = %t128 == 1
+if %t129 != 0 goto L_24
+goto L_25
+L_24:
+ret 1
+goto L_26
+L_25:
+L_26:
+var int i@22
+%t130 = &i@22
+*%t130 = 0  # i32
+L_27:
+%t131 = &i@22
+%t132 = *%t131  # i32
+%t133 = &n@22
+%t134 = *%t133  # i32
+%t135 = %t132 < %t134
+if %t135 != 0 goto L_28
+goto L_29
+L_28:
+%t136 = &i@22
+%t137 = *%t136  # i32
+%t138 = %t137 % 2
+%t139 = %t138 == 0
+if %t139 != 0 goto L_30
+goto L_31
+L_30:
+%t140 = &temp@1
+%t141 = &i@22
+%t142 = *%t141  # i32
+%t143 = %t142 / 2
+%t144 = &%t140[%t143]  # int
+%t145 = &arr@22
+%t146 = &i@22
+%t147 = *%t146  # i32
+%t148 = &begin_pos@22
+%t149 = *%t148  # i32
+%t150 = %t147 + %t149
+%t151 = &%t145[%t150]  # int
+%t152 = *%t151  # i32
+*%t144 = %t152  # i32
+goto L_32
+L_31:
+%t153 = &temp@1
+%t154 = &n@22
+%t155 = *%t154  # i32
+%t156 = %t155 / 2
+%t157 = &i@22
+%t158 = *%t157  # i32
+%t159 = %t158 / 2
+%t160 = %t156 + %t159
+%t161 = &%t153[%t160]  # int
+%t162 = &arr@22
+%t163 = &i@22
+%t164 = *%t163  # i32
+%t165 = &begin_pos@22
+%t166 = *%t165  # i32
+%t167 = %t164 + %t166
+%t168 = &%t162[%t167]  # int
+%t169 = *%t168  # i32
+*%t161 = %t169  # i32
+L_32:
+%t170 = &i@22
+%t171 = &i@22
+%t172 = *%t171  # i32
+%t173 = %t172 + 1
+*%t170 = %t173  # i32
+goto L_27
+L_29:
+%t174 = &arr@22
+%t175 = &begin_pos@22
+%t176 = *%t175  # i32
+%t177 = &temp@1
+%t178 = &n@22
+%t179 = *%t178  # i32
+push %t174
+push %t176
+push %t177
+push %t179
+call @MemMove
+%t180 = RET
+%t181 = &arr@22
+%t182 = &begin_pos@22
+%t183 = *%t182  # i32
+%t184 = &n@22
+%t185 = *%t184  # i32
+%t186 = %t185 / 2
+%t187 = &w@22
+%t188 = *%t187  # i32
+%t189 = &w@22
+%t190 = *%t189  # i32
+push %t188
+push %t190
+call @multiply
+%t191 = RET
+push %t181
+push %t183
+push %t186
+push %t191
+call @fft
+%t192 = RET
+%t193 = &arr@22
+%t194 = &begin_pos@22
+%t195 = *%t194  # i32
+%t196 = &n@22
+%t197 = *%t196  # i32
+%t198 = %t197 / 2
+%t199 = %t195 + %t198
+%t200 = &n@22
+%t201 = *%t200  # i32
+%t202 = %t201 / 2
+%t203 = &w@22
+%t204 = *%t203  # i32
+%t205 = &w@22
+%t206 = *%t205  # i32
+push %t204
+push %t206
+call @multiply
+%t207 = RET
+push %t193
+push %t199
+push %t202
+push %t207
+call @fft
+%t208 = RET
+%t209 = &i@22
+*%t209 = 0  # i32
+var int wn@22
+%t210 = &wn@22
+*%t210 = 1  # i32
+L_33:
+%t211 = &i@22
+%t212 = *%t211  # i32
+%t213 = &n@22
+%t214 = *%t213  # i32
+%t215 = %t214 / 2
+%t216 = %t212 < %t215
+if %t216 != 0 goto L_34
+goto L_35
+L_34:
+var int x@27
+%t217 = &x@27
+%t218 = &arr@22
+%t219 = &begin_pos@22
+%t220 = *%t219  # i32
+%t221 = &i@22
+%t222 = *%t221  # i32
+%t223 = %t220 + %t222
+%t224 = &%t218[%t223]  # int
+%t225 = *%t224  # i32
+*%t217 = %t225  # i32
+var int y@27
+%t226 = &y@27
+%t227 = &arr@22
+%t228 = &begin_pos@22
+%t229 = *%t228  # i32
+%t230 = &i@22
+%t231 = *%t230  # i32
+%t232 = %t229 + %t231
+%t233 = &n@22
+%t234 = *%t233  # i32
+%t235 = %t234 / 2
+%t236 = %t232 + %t235
+%t237 = &%t227[%t236]  # int
+%t238 = *%t237  # i32
+*%t226 = %t238  # i32
+%t239 = &arr@22
+%t240 = &begin_pos@22
+%t241 = *%t240  # i32
+%t242 = &i@22
+%t243 = *%t242  # i32
+%t244 = %t241 + %t243
+%t245 = &%t239[%t244]  # int
+%t246 = &x@27
+%t247 = *%t246  # i32
+%t248 = &wn@22
+%t249 = *%t248  # i32
+%t250 = &y@27
+%t251 = *%t250  # i32
+push %t249
+push %t251
+call @multiply
+%t252 = RET
+%t253 = %t247 + %t252
+%t254 = %t253 % 998244353
+*%t245 = %t254  # i32
+%t255 = &arr@22
+%t256 = &begin_pos@22
+%t257 = *%t256  # i32
+%t258 = &i@22
+%t259 = *%t258  # i32
+%t260 = %t257 + %t259
+%t261 = &n@22
+%t262 = *%t261  # i32
+%t263 = %t262 / 2
+%t264 = %t260 + %t263
+%t265 = &%t255[%t264]  # int
+%t266 = &x@27
+%t267 = *%t266  # i32
+%t268 = &wn@22
+%t269 = *%t268  # i32
+%t270 = &y@27
+%t271 = *%t270  # i32
+push %t269
+push %t271
+call @multiply
+%t272 = RET
+%t273 = %t267 - %t272
+%t274 = %t273 + 998244353
+%t275 = %t274 % 998244353
+*%t265 = %t275  # i32
+%t276 = &wn@22
+%t277 = &wn@22
+%t278 = *%t277  # i32
+%t279 = &w@22
+%t280 = *%t279  # i32
+push %t278
+push %t280
+call @multiply
+%t281 = RET
+*%t276 = %t281  # i32
+%t282 = &i@22
+%t283 = &i@22
+%t284 = *%t283  # i32
+%t285 = %t284 + 1
+*%t282 = %t285  # i32
+goto L_33
+L_35:
+ret 0
+ret 0
+end @fft
+
+int @main()
+var int n@28
+%t286 = &n@28
+%t287 = &a@1
+push %t287
+call @super_getarray
+%t288 = RET
+*%t286 = %t288  # i32
+var int m@28
+%t289 = &m@28
+%t290 = &b@1
+push %t290
+call @super_getarray
+%t291 = RET
+*%t289 = %t291  # i32
+%t292 = &specialization_salt@1
+%t293 = &n@28
+%t294 = *%t293  # i32
+%t295 = &m@28
+%t296 = *%t295  # i32
+%t297 = %t294 + %t296
+%t298 = &n@28
+%t299 = *%t298  # i32
+%t300 = %t297 - %t299
+%t301 = &m@28
+%t302 = *%t301  # i32
+%t303 = %t300 - %t302
+*%t292 = %t303  # i32
+%t304 = &d@1
+*%t304 = 1  # i32
+L_36:
+%t305 = &d@1
+%t306 = *%t305  # i32
+%t307 = &n@28
+%t308 = *%t307  # i32
+%t309 = &m@28
+%t310 = *%t309  # i32
+%t311 = %t308 + %t310
+%t312 = %t311 - 1
+%t313 = %t306 < %t312
+if %t313 != 0 goto L_37
+goto L_38
+L_37:
+%t314 = &d@1
+%t315 = &d@1
+%t316 = *%t315  # i32
+%t317 = %t316 * 2
+*%t314 = %t317  # i32
+goto L_36
+L_38:
+var int zero@28
+%t318 = &zero@28
+push 0
+call @dynamic_value
+%t319 = RET
+*%t318 = %t319  # i32
+var int primitive_root@28
+%t320 = &primitive_root@28
+push 3
+call @dynamic_value
+%t321 = RET
+*%t320 = %t321  # i32
+%t322 = &a@1
+%t323 = &zero@28
+%t324 = *%t323  # i32
+%t325 = &d@1
+%t326 = *%t325  # i32
+%t327 = &primitive_root@28
+%t328 = *%t327  # i32
+%t329 = 998244353 - 1
+%t330 = &d@1
+%t331 = *%t330  # i32
+%t332 = %t329 / %t331
+push %t328
+push %t332
+call @power
+%t333 = RET
+push %t322
+push %t324
+push %t326
+push %t333
+call @fft
+%t334 = RET
+%t335 = &b@1
+%t336 = &zero@28
+%t337 = *%t336  # i32
+%t338 = &d@1
+%t339 = *%t338  # i32
+%t340 = &primitive_root@28
+%t341 = *%t340  # i32
+%t342 = 998244353 - 1
+%t343 = &d@1
+%t344 = *%t343  # i32
+%t345 = %t342 / %t344
+push %t341
+push %t345
+call @power
+%t346 = RET
+push %t335
+push %t337
+push %t339
+push %t346
+call @fft
+%t347 = RET
+var int i@28
+%t348 = &i@28
+*%t348 = 0  # i32
+L_39:
+%t349 = &i@28
+%t350 = *%t349  # i32
+%t351 = &d@1
+%t352 = *%t351  # i32
+%t353 = %t350 < %t352
+if %t353 != 0 goto L_40
+goto L_41
+L_40:
+%t354 = &a@1
+%t355 = &i@28
+%t356 = *%t355  # i32
+%t357 = &%t354[%t356]  # int
+%t358 = &a@1
+%t359 = &i@28
+%t360 = *%t359  # i32
+%t361 = &%t358[%t360]  # int
+%t362 = *%t361  # i32
+%t363 = &b@1
+%t364 = &i@28
+%t365 = *%t364  # i32
+%t366 = &%t363[%t365]  # int
+%t367 = *%t366  # i32
+push %t362
+push %t367
+call @multiply
+%t368 = RET
+*%t357 = %t368  # i32
+%t369 = &i@28
+%t370 = &i@28
+%t371 = *%t370  # i32
+%t372 = %t371 + 1
+*%t369 = %t372  # i32
+goto L_39
+L_41:
+%t373 = &a@1
+%t374 = &zero@28
+%t375 = *%t374  # i32
+%t376 = &d@1
+%t377 = *%t376  # i32
+%t378 = &primitive_root@28
+%t379 = *%t378  # i32
+%t380 = 998244353 - 1
+%t381 = 998244353 - 1
+%t382 = &d@1
+%t383 = *%t382  # i32
+%t384 = %t381 / %t383
+%t385 = %t380 - %t384
+push %t379
+push %t385
+call @power
+%t386 = RET
+push %t373
+push %t375
+push %t377
+push %t386
+call @fft
+%t387 = RET
+%t388 = &i@28
+*%t388 = 0  # i32
+L_42:
+%t389 = &i@28
+%t390 = *%t389  # i32
+%t391 = &d@1
+%t392 = *%t391  # i32
+%t393 = %t390 < %t392
+if %t393 != 0 goto L_43
+goto L_44
+L_43:
+%t394 = &a@1
+%t395 = &i@28
+%t396 = *%t395  # i32
+%t397 = &%t394[%t396]  # int
+%t398 = &a@1
+%t399 = &i@28
+%t400 = *%t399  # i32
+%t401 = &%t398[%t400]  # int
+%t402 = *%t401  # i32
+%t403 = &d@1
+%t404 = *%t403  # i32
+%t405 = 998244353 - 2
+push %t405
+call @dynamic_value
+%t406 = RET
+push %t404
+push %t406
+call @power
+%t407 = RET
+push %t402
+push %t407
+call @multiply
+%t408 = RET
+*%t397 = %t408  # i32
+%t409 = &i@28
+%t410 = &i@28
+%t411 = *%t410  # i32
+%t412 = %t411 + 1
+*%t409 = %t412  # i32
+goto L_42
+L_44:
+%t413 = &n@28
+%t414 = *%t413  # i32
+%t415 = &m@28
+%t416 = *%t415  # i32
+%t417 = %t414 + %t416
+%t418 = %t417 - 1
+%t419 = &a@1
+push %t418
+push %t419
+call @super_putarray
+ret 0
+ret 0
+end @main
