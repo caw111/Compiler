@@ -1,11 +1,9 @@
 ; object a@2 i32[1] local []
 ; object b@2 i32[1] local []
-; string str_0 = , 
-; string str_1 = \n
+; string str_0 =  
 (FUNC, _, _, @main)
-(PRINT_INT, 10, _, _)
+(PRINT_INT, 5, _, _)
 (PRINT_STRING, str_0, _, _)
-(PRINT_INT, 11, _, _)
-(PRINT_STRING, str_1, _, _)
+(PRINT_INT, 6, _, _)
 (RET, 0, _, _)
 (END, _, _, @main)

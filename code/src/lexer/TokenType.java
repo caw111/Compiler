@@ -20,6 +20,8 @@ public enum TokenType {
     VOIDTK,     // void
     INTTK,      // int
     IFTK,       // if
+    // CINTK,
+    // SHR,
 
     NEQ,        // !=
     LEQ,        // <=
@@ -36,6 +38,8 @@ public enum TokenType {
     DIV,        // /
     COLON,      // :
     SEMICN,     // ;
+    // ARROW,      // ->
+    // PPLUS,      // ++
 
     LSS,        // <
     ASSIGN,     // =

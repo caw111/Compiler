@@ -1,10 +1,9 @@
-string str_0 = ", "
-string str_1 = "\n"
+string str_0 = " "
 
 int @main()
 var int a@2
 %t0 = &a@2
-*%t0 = 10  # i32
+*%t0 = 5  # i32
 var int b@2
 %t1 = &b@2
 %t2 = &a@2
@@ -18,7 +17,6 @@ var int b@2
 print_int(%t6)
 print_string(str_0)
 print_int(%t8)
-print_string(str_1)
 ret 0
 ret 0
 end @main

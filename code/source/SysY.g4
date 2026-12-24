@@ -80,6 +80,7 @@ stmt
     | exp? ';'
     | block
     | 'if' '(' cond ')' stmt ('else' stmt)?
+//    | 'if' '(' bType IDENT '=' initVal ')' stmt ('else' stmt)?
     | 'while' '(' cond ')' stmt
     | 'switch' '(' exp ')' '{' caseStmt* '}'
     | 'break' ';'
@@ -127,6 +128,7 @@ unaryOp
     : '+'
     | '-'
     | '!'
+    | '++'
     ;
 
 funcRParams

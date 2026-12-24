@@ -213,6 +213,19 @@ public class IRExprGenerator {
             case IFTK -> {
                 String yes = newLabel(), no = newLabel(), end = newLabel();
                 generateCond(child(stmt, "<Cond>"), yes, no);
+//                if(child(stmt, "<Cond>") != null) {
+//                    generateCond(child(stmt, "<Cond>"), yes, no);
+//                }
+//                else {
+//                    AstNode decl = child(stmt, "<VarDecl>");
+//                    AstNode def =  child(decl, "<VarDef>");
+//                    generateVarDef(def);
+//                    Symbol symbol = binding(def);
+//                    Value addr = generateVariableAddress(def);
+//                    Value value = emit((isChar(symbol)) ? Operator.LOAD8 : Operator.LOAD, addr, null);
+//                    emitBranchNonzero(value, yes);
+//                    emitJump(no);
+//                }
                 List<AstNode> branches = named(stmt, "<Stmt>");
                 emitLabel(yes); generateStmt(branches.get(0)); emitJump(end);
                 emitLabel(no);
@@ -232,6 +245,7 @@ public class IRExprGenerator {
             case CONTINUETK -> emitJump(continueTargets.element());
             case SWITCHTK -> generateSwitch(stmt);
             case PRINTFTK -> generatePrintf(stmt);
+            // case CINTK -> generateCin(stmt);
             default -> throw new IllegalStateException("未知语句：" + first.getToken());
         }
     }
@@ -256,6 +270,13 @@ public class IRExprGenerator {
         }
         breakTargets.pop(); emitLabel(end);
     }
+
+//    public void generateCin(AstNode stmt) {
+//        AstNode lv = child(stmt, "<LVal>");
+//        Value address = generateVariableAddress(lv);
+//        Value v = emit(Operator.READ_INT, null, null);
+//        add(Operator.STORE, v, address, null);
+//    }
 
     public void generateAssignment(AstNode stmt) {
         AstNode lval = stmt.getChildren().get(0);
@@ -292,6 +313,7 @@ public class IRExprGenerator {
                     Value value = generateExpr(nodes.get(1));
                     TokenType op = first.getChildren().get(0).getToken().getType();
                     if (op == TokenType.NOT) yield emit(Operator.EQ, value, new Immediate(0));
+                    // else if (op == TokenType.PPLUS) yield emit(Operator.ADD, value, new Immediate(1));
                     Value result = op == TokenType.PLUS ? value : emit(Operator.SUB, new Immediate(0), value);
                     yield charExpr(node) ? truncate(result) : result;
                 }
@@ -302,12 +324,33 @@ public class IRExprGenerator {
             case "<AddExp>", "<MulExp>", "<RelExp>", "<EqExp>" -> {
                 if (nodes.size() == 1) yield generateExpr(nodes.get(0));
                 Value left = generateExpr(nodes.get(0)), right = generateExpr(nodes.get(2));
-                Value result = emit(binaryOperator(nodes.get(1).getToken().getType()), left, right);
+                Value result ;
+//                if(nodes.get(1).getToken().getLexeme().equals("->")) {
+//                    result = generateArrow(left, right);
+//                } else {
+//                    result = emit(binaryOperator(nodes.get(1).getToken().getType()), left, right);
+//                }
+                result = emit(binaryOperator(nodes.get(1).getToken().getType()), left, right);
                 yield charExpr(node) ? truncate(result) : result;
             }
             default -> throw new IllegalStateException("未知表达式：" + node.getName());
         };
     }
+
+//    private Value generateArrow(Value left, Value right) {
+//        String loop = newLabel(), end = newLabel();
+//        Value sum = new Temporary(nextTempId++);
+//        Value i = new Temporary(nextTempId++);
+//        add(Operator.COPY, left, null, i);
+//        add(Operator.COPY, new Immediate(0), null, sum);
+//        emitLabel(loop);
+//        add(Operator.ADD, i, sum, sum);
+//        emitBranchNonzero(emit(Operator.EQ, i, right), end);
+//        add(Operator.ADD, i, new Immediate(1), i);
+//        emitJump(loop);
+//        emitLabel(end);
+//        return sum;
+//    }
 
     // 只保留数值的低 8 位，使结果符合 char 的 0～255 范围
     private Value truncate(Value value) {
@@ -426,7 +469,7 @@ public class IRExprGenerator {
                 if ("<UnaryOp>".equals(nodes.get(0).getName())) {
                     int v = evalConst(nodes.get(1));
                     result = switch (nodes.get(0).getChildren().get(0).getToken().getType()) {
-                        case PLUS -> v; case MINU -> -v; case NOT -> v == 0 ? 1 : 0;
+                        case PLUS -> v; case MINU -> -v; case NOT -> v == 0 ? 1 : 0; // case PPLUS -> v+1;
                         default -> throw new IllegalStateException();
                     };
                 } else result = evalConst(nodes.get(nodes.size() - 1));
@@ -435,6 +478,13 @@ public class IRExprGenerator {
             default:
                 if (nodes.size() == 1) return evalConst(nodes.get(0));
                 int a = evalConst(nodes.get(0)), b = evalConst(nodes.get(2));
+//                if(nodes.get(1).getToken().getType()
+//                        == TokenType.ARROW) {
+//                    long count = (long) b - a + 1;
+//                    long sum = (long) a + b;
+//                    result = (int) (count * sum / 2);
+//                    break;
+//                }
                 result = switch (binaryOperator(nodes.get(1).getToken().getType())) {
                     case ADD -> a + b; case SUB -> a - b; case MUL -> a * b;
                     case DIV -> a / b; case MOD -> a % b;

@@ -449,6 +449,19 @@ public class Parser {
             case IFTK :
                 advance();
                 advance();
+//                if (peekType() == TokenType.INTTK ||  peekType() == TokenType.CHARTK) {
+//                    enterNode("<VarDecl>");
+//                    bType();
+//                    enterNode("<VarDef>");
+//                    advance();
+//                    advance();
+//                    initVal();
+//
+//                    exitNode();
+//                    exitNode();
+//                } else  {
+//                     cond();
+//                }
                 cond();
                 expect(TokenType.RPARENT);
                 stmt();
@@ -503,6 +516,12 @@ public class Parser {
             case LBRACE:
                 block();
                 break;
+//            case CINTK:
+//                advance();
+//                advance();
+//                lVal();
+//                expect(TokenType.SEMICN);
+//                break;
             default:
                 if(isAssignStmt()) {
                     lVal();
@@ -522,9 +541,8 @@ public class Parser {
 
     private boolean isExpStart() {
         if(peekType() == TokenType.IDENFR || peekType() == TokenType.LPARENT
-        || peekType() == TokenType.PLUS || peekType() == TokenType.MINU
-        || peekType() == TokenType.NOT
-        || peekType() == TokenType.INTCON || peekType() == TokenType.CHARCON) {
+        || peekType() == TokenType.INTCON || peekType() == TokenType.CHARCON
+        || isUnaryOpStart()) {
             return true;
         }
         return false;
@@ -541,6 +559,7 @@ public class Parser {
         || peekType() == TokenType.CONTINUETK || peekType() == TokenType.RETURNTK
         || peekType() == TokenType.PRINTFTK || peekType() == TokenType.LBRACE
         || isExpStart() || islValStart() || peekType() == TokenType.SEMICN
+        // || peekType() == TokenType.CINTK
         ) {
             return true;
         }
@@ -625,7 +644,9 @@ public class Parser {
     }
 
     private boolean isUnaryOpStart() {
-        if(checkType(TokenType.PLUS) || checkType(TokenType.MINU) || checkType(TokenType.NOT)) {
+        if(checkType(TokenType.PLUS) || checkType(TokenType.MINU) || checkType(TokenType.NOT)
+        // || checkType(TokenType.PPLUS)
+        ) {
             return true;
         }
         return false;
@@ -657,10 +678,7 @@ public class Parser {
             expect(TokenType.RPARENT);      // )
         }
         // unaryOp unaryExp
-        else if (peekType() == TokenType.PLUS
-                || peekType() == TokenType.MINU
-                || peekType() == TokenType.NOT) {
-
+        else if (isUnaryOpStart()) {
             unaryOp();
             unaryExp();
         }
@@ -706,7 +724,9 @@ public class Parser {
         enterNode("<MulExp>");
 
         unaryExp();
-        while(checkType(TokenType.MULT) || checkType(TokenType.DIV) || checkType(TokenType.MOD)) {
+        while(checkType(TokenType.MULT) || checkType(TokenType.DIV) || checkType(TokenType.MOD)
+               // || checkType(TokenType.ARROW)
+        ) {
             wrapLeftOperand();
             advance();
             unaryExp();

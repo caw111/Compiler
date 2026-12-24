@@ -112,8 +112,16 @@ public class Lexer {
         int start ;
         switch(c) {
             case '+':
+//                if (!isAtEnd() && peek() == '+') {
+//                    advance();
+//                    return new Token(TokenType.PPLUS, "++", line);
+//                }
                 return new Token(TokenType.PLUS, "+", line);
             case '-':
+//                if(!isAtEnd() && peek() == '>') {
+//                    advance();
+//                    return new Token(TokenType.ARROW, "->", line);
+//                }
                 return new Token(TokenType.MINU, "-", line);
             case '*':
                 return new Token(TokenType.MULT, "*", line);
@@ -160,6 +168,10 @@ public class Lexer {
                     advance();
                     return new Token(TokenType.GEQ, ">=", line);
                 }
+//                if(!isAtEnd() && peek() == '>') {
+//                    advance();
+//                    return new Token(TokenType.SHR, ">>", line);
+//                }
                 return new Token(TokenType.GRE, ">", line);
             case '|':
                 if(!isAtEnd() && peek() == '|') {

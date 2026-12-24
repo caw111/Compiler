@@ -23,6 +23,7 @@ public class Compiler {
             }
         }
         boolean optimized = !options.contains("--no-opt") && !options.contains("-O0");
+        // boolean optimized = false;
         // 错误源程序不能留下上一次编译成功时的目标文件。
         for (String name : List.of("mips.txt", "ir.txt", "ir_before.txt", "ir_after.txt",
                 "quad_before.txt", "quad_after.txt")) {

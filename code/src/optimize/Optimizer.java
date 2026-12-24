@@ -30,10 +30,14 @@ public final class Optimizer {
         for (int i = 0; i < code.size();) {
             int end = i;
             while (code.get(end).operator() != END) end++;
-            // 进行局部优化
-            List<Quad> body = simplify(code.subList(i, end + 1), pure);
-            // 删除不可达代码，连乘优化，复制传播，死代码删除
-            body = eliminateDead(forwardCopies(products.run(reachable(body))));
+            List<Quad> body = code.subList(i, end + 1);
+            Set<Value> defined = new HashSet<>(), mutable = new HashSet<>();
+            for (Quad q : body) {
+                if (q.result() instanceof Temporary t && !defined.add(t)) mutable.add(t);
+            }
+            body = reachable(simplify(body, pure, mutable));
+            // 这三步依赖临时量单赋值。多次定义时由末尾的 cleanup 按活跃性删除死赋值。
+            if (mutable.isEmpty()) body = eliminateDead(forwardCopies(products.run(body)));
             // 循环内递归函数调用缓存
             cacheLoopCalls(body, recursive);
             reduced.addAll(body);
@@ -228,7 +232,7 @@ public final class Optimizer {
     private record Invocation(Value function, List<Value> args) {}
 
     // 局部化简优化
-    private List<Quad> simplify(List<Quad> body, Set<Value> pure) {
+    private List<Quad> simplify(List<Quad> body, Set<Value> pure, Set<Value> mutable) {
         List<Quad> result = new ArrayList<>();
         Map<Value, Value> aliases = new HashMap<>();
         Map<Value, Value> local = new HashMap<>();
@@ -242,7 +246,15 @@ public final class Optimizer {
             Value a = aliases.getOrDefault(q.left(), q.left());
             Value b = aliases.getOrDefault(q.right(), q.right());
             Value dest = q.result();
-            // 此阶段临时值只定义一次。已知范围为 0..255 时不用再次截断。
+            // 循环累加器等可变临时量不能建立永久别名，写入后也不能复用旧值。
+            if (mutable.contains(dest) || mutable.contains(a) || mutable.contains(b)) {
+                local.clear(); expressions.clear(); calls.clear(); reads.clear();
+                if (op == ARG) args.add(a);
+                if (op == CALL) args.clear();
+                result.add(new Quad(op, a, b, dest));
+                continue;
+            }
+            // 已知范围为 0..255 时不用再次截断。
             if (op == TRUNC8 && bytes.contains(a)) op = COPY;
             if (dest instanceof Temporary && (op == TRUNC8 || op == LOAD8 || op == READ_CHAR
                     || op == EQ || op == NE || op == LT || op == GT || op == LE || op == GE))

@@ -6,7 +6,7 @@ LBRACE {
 INTTK int
 IDENFR a
 ASSIGN =
-INTCON 10
+INTCON 5
 <Number>
 <PrimaryExp>
 <UnaryExp>
@@ -20,16 +20,12 @@ SEMICN ;
 INTTK int
 IDENFR b
 ASSIGN =
+PPLUS ++
+<UnaryOp>
 IDENFR a
 <LVal>
 <PrimaryExp>
 <UnaryExp>
-<MulExp>
-<AddExp>
-PLUS +
-INTCON 1
-<Number>
-<PrimaryExp>
 <UnaryExp>
 <MulExp>
 <AddExp>
@@ -40,7 +36,7 @@ SEMICN ;
 <VarDecl>
 PRINTFTK printf
 LPARENT (
-STRCON "%d, %d\n"
+STRCON "%d %d"
 COMMA ,
 IDENFR a
 <LVal>

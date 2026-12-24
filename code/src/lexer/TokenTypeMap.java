@@ -20,6 +20,7 @@ public class TokenTypeMap {
             Map.entry("int", TokenType.INTTK),
             Map.entry("if", TokenType.IFTK),
             Map.entry("switch", TokenType.SWITCHTK),
+            // Map.entry("cin", TokenType.CINTK),
 
             Map.entry("!=", TokenType.NEQ),
             Map.entry("<=", TokenType.LEQ),

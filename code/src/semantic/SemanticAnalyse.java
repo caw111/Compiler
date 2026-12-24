@@ -963,6 +963,23 @@ public class SemanticAnalyse {
                     }
                     return;
                 }
+//                case CINTK -> {
+//                    checkCin(node);
+//                    return ;
+//                }
+//                case IFTK -> {
+//                    if ("<VarDecl>".equals(children.get(2).getName())) {
+//                        levelUp();
+//                        try {
+//                            for (AstNode child : children) {
+//                                traverse(child);
+//                            }
+//                        } finally {
+//                            levelDown();
+//                        }
+//                        return;
+//                    }
+//                }
             }
         }
         for (AstNode child : children) {
@@ -1156,6 +1173,18 @@ public class SemanticAnalyse {
             }
         }
     }
+
+//    private void checkCin(AstNode node) {
+//        List<AstNode> children = node.getChildren();
+//        AstNode lv = children.get(2);
+//        Token token = lv.getChildren().get(0).getToken();
+//        Symbol symbol = findSymbol(token.getLexeme());
+//
+//        if(symbol != null && isConstant(symbol)) {
+//            report(token, "h");
+//        }
+//        analyseLVal(lv);
+//    }
 
     // 检查 printf 中格式说明符与实参的数量、类型是否匹配
     private void checkPrintf(AstNode node) {
