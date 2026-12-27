@@ -1,0 +1,9 @@
+int main() {
+    char c = 'A';
+    char a = c + 'a';
+    int b = c + 'a';
+    int n = (int)c + 1;
+    c = c + 1;
+    c = (char)(n + 1);
+    return 0;
+}

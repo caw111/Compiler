@@ -1,0 +1,16 @@
+int take(int x) { return x; }
+int main() {
+    const int cap = 4;
+    char c = 'a';
+    int a[2] = {1, 2};
+    cap = 3;
+    int n = take(
+        c
+    );
+    n = (int)(
+        c
+        + 1);
+    n = a[unknown];
+    printf("%d", n);
+    return 0;
+}

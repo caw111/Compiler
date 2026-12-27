@@ -1,8 +1,820 @@
+const int RSA_BASE@1 = 32768
+const int RSA_LIMBS@1 = 5
+const int RSA_N_PRIME@1 = 771
+arr int rsa_modulus@1[5]
+rsa_modulus@1[0] = 85
+rsa_modulus@1[2] = 32680
+rsa_modulus@1[3] = 32767
+rsa_modulus@1[4] = 15
+arr int rsa_public_exponent@1[5]
+rsa_public_exponent@1[0] = 1
+rsa_public_exponent@1[1] = 2
+arr int rsa_private_exponent@1[5]
+rsa_private_exponent@1[0] = 8921
+rsa_private_exponent@1[1] = 15035
+rsa_private_exponent@1[2] = 31177
+rsa_private_exponent@1[3] = 3083
+rsa_private_exponent@1[4] = 8
+arr int rsa_r_mod@1[5]
+rsa_r_mod@1[0] = 22528
+rsa_r_mod@1[1] = 32762
+rsa_r_mod@1[2] = 16383
+rsa_r_mod@1[3] = 5
+arr int rsa_r_squared_mod@1[5]
+rsa_r_squared_mod@1[0] = 32258
+rsa_r_squared_mod@1[1] = 17023
+rsa_r_squared_mod@1[2] = 395
+rsa_r_squared_mod@1[3] = 30720
+rsa_r_squared_mod@1[4] = 11
+arr int rsa_one@1[5]
+rsa_one@1[0] = 1
 string str_0 = " "
+string str_1 = "\n"
+string str_2 = "Invalid vector count\n"
+string str_3 = "Invalid vector "
+string str_4 = "\n"
+string str_5 = "Vector "
+string str_6 = "\nCiphertext:"
+string str_7 = "Recovered:"
+string str_8 = "Passed: "
+string str_9 = "\n"
+string str_10 = "Failures: "
+string str_11 = "\n"
+
+int @rsa_compare()
+para int a@2[]
+para int b@2[]
+var int i@2
+i@2 = 4
+var int result@2
+result@2 = 0
+goto L_0
+L_1:
+%t11 = &a@2[i@2]  # int
+%t12 = *%t11  # i32
+%t16 = &b@2[i@2]  # int
+%t17 = *%t16  # i32
+%t18 = %t12 < %t17
+if %t18 != 0 goto L_3
+goto L_4
+L_3:
+result@2 = -1
+goto L_2
+L_4:
+L_5:
+%t24 = &a@2[i@2]  # int
+%t25 = *%t24  # i32
+%t29 = &b@2[i@2]  # int
+%t30 = *%t29  # i32
+%t31 = %t25 > %t30
+if %t31 != 0 goto L_6
+goto L_7
+L_6:
+result@2 = 1
+goto L_2
+L_7:
+L_8:
+i@2 = i@2 - 1
+L_0:
+%t7 = i@2 >= 0
+if %t7 != 0 goto L_1
+L_2:
+ret result@2
+end @rsa_compare
+
+void @rsa_subtract_modulus()
+para int value@6[]
+var int i@6
+i@6 = 0
+var int borrow@6
+borrow@6 = 0
+%t52 = &rsa_modulus@1
+goto L_9
+L_10:
+var int digit@7
+%t50 = &value@6[i@6]  # int
+%t51 = *%t50  # i32
+%t55 = &%t52[i@6]  # int
+%t56 = *%t55  # i32
+%t57 = %t51 - %t56
+%t60 = %t57 - borrow@6
+digit@7 = %t60
+borrow@6 = 0
+%t64 = %t60 < 0
+if %t64 != 0 goto L_12
+goto L_13
+L_12:
+digit@7 = digit@7 + 32768
+borrow@6 = 1
+goto L_14
+L_13:
+L_14:
+%t75 = &value@6[i@6]  # int
+*%t75 = digit@7  # i32
+i@6 = i@6 + 1
+L_9:
+%t45 = i@6 < 5
+if %t45 != 0 goto L_10
+L_11:
+ret
+end @rsa_subtract_modulus
+
+void @rsa_montgomery_multiply()
+para int a@9[]
+para int b@9[]
+para int output@9[]
+arr int scratch@9[11]
+%t82 = &scratch@9
+memzero %t82, 44
+*%t82 = 0  # i32
+%t83 = &%t82[1]  # int
+*%t83 = 0  # i32
+%t84 = &%t82[2]  # int
+*%t84 = 0  # i32
+%t85 = &%t82[3]  # int
+*%t85 = 0  # i32
+%t86 = &%t82[4]  # int
+*%t86 = 0  # i32
+%t87 = &%t82[5]  # int
+*%t87 = 0  # i32
+%t88 = &%t82[6]  # int
+*%t88 = 0  # i32
+%t89 = &%t82[7]  # int
+*%t89 = 0  # i32
+%t90 = &%t82[8]  # int
+*%t90 = 0  # i32
+%t91 = &%t82[9]  # int
+*%t91 = 0  # i32
+%t92 = &%t82[10]  # int
+*%t92 = 0  # i32
+var int i@9
+i@9 = 0
+goto L_15
+L_16:
+var int j@10
+j@10 = 0
+var int carry@10
+carry@10 = 0
+%t115 = &b@9[i@9]  # int
+%t118 = &scratch@9
+%t110 = &a@9[j@10]  # int
+%t111 = *%t110  # i32
+%t116 = *%t115  # i32
+%t117 = %t111 * %t116
+%t123 = i@9 + j@10
+%t124 = &%t118[%t123]  # int
+%t125 = *%t124  # i32
+%t126 = %t117 + %t125
+%t129 = %t126 + carry@10
+%t141 = %t129 % 32768
+*%t124 = %t141  # i32
+%t147 = %t129 / 32768
+carry@10 = %t147
+j@10 = j@10 + 1
+%t110 = &a@9[j@10]  # int
+loop_533:
+%t111 = *(%t110 + 0)  # i32
+%t116 = *%t115  # i32
+%t117 = %t111 * %t116
+%t123 = i@9 + j@10
+%t124 = &%t118[%t123]  # int
+%t125 = *%t124  # i32
+%t126 = %t117 + %t125
+%t129 = %t126 + carry@10
+%t141 = %t129 % 32768
+*%t124 = %t141  # i32
+%t147 = %t129 / 32768
+carry@10 = %t147
+j@10 = j@10 + 1
+%t111 = *(%t110 + 4)  # i32
+%t116 = *%t115  # i32
+%t117 = %t111 * %t116
+%t123 = i@9 + j@10
+%t124 = &%t118[%t123]  # int
+%t125 = *%t124  # i32
+%t126 = %t117 + %t125
+%t129 = %t126 + carry@10
+%t141 = %t129 % 32768
+*%t124 = %t141  # i32
+%t147 = %t129 / 32768
+carry@10 = %t147
+j@10 = j@10 + 1
+%t111 = *(%t110 + 8)  # i32
+%t116 = *%t115  # i32
+%t117 = %t111 * %t116
+%t123 = i@9 + j@10
+%t124 = &%t118[%t123]  # int
+%t125 = *%t124  # i32
+%t126 = %t117 + %t125
+%t129 = %t126 + carry@10
+%t141 = %t129 % 32768
+*%t124 = %t141  # i32
+%t147 = %t129 / 32768
+carry@10 = %t147
+j@10 = j@10 + 1
+%t111 = *(%t110 + 12)  # i32
+%t116 = *%t115  # i32
+%t117 = %t111 * %t116
+%t123 = i@9 + j@10
+%t124 = &%t118[%t123]  # int
+%t125 = *%t124  # i32
+%t126 = %t117 + %t125
+%t129 = %t126 + carry@10
+%t141 = %t129 % 32768
+*%t124 = %t141  # i32
+%t147 = %t129 / 32768
+carry@10 = %t147
+j@10 = j@10 + 1
+%t110 = %t110 + 16
+%t534 = j@10 != 5
+if %t534 != 0 goto loop_533
+L_20:
+%t152 = &scratch@9
+%t157 = i@9 + 5
+%t158 = &%t152[%t157]  # int
+*%t158 = carry@10  # i32
+i@9 = i@9 + 1
+L_15:
+%t98 = i@9 < 5
+if %t98 != 0 goto L_16
+L_17:
+i@9 = 0
+goto L_21
+L_22:
+var int factor@12
+%t172 = &scratch@9
+%t175 = &%t172[i@9]  # int
+%t176 = *%t175  # i32
+%t179 = %t176 * 771
+%t182 = %t179 % 32768
+factor@12 = %t182
+var int j@12
+j@12 = 0
+var int carry@12
+carry@12 = 0
+%t193 = &rsa_modulus@1
+%t199 = &scratch@9
+%t196 = &%t193[j@12]  # int
+%t197 = *%t196  # i32
+%t198 = factor@12 * %t197
+%t204 = i@9 + j@12
+%t205 = &%t199[%t204]  # int
+%t206 = *%t205  # i32
+%t207 = %t198 + %t206
+%t210 = %t207 + carry@12
+%t222 = %t210 % 32768
+*%t205 = %t222  # i32
+%t228 = %t210 / 32768
+carry@12 = %t228
+j@12 = j@12 + 1
+%t196 = &%t193[j@12]  # int
+loop_535:
+%t197 = *(%t196 + 0)  # i32
+%t198 = factor@12 * %t197
+%t204 = i@9 + j@12
+%t205 = &%t199[%t204]  # int
+%t206 = *%t205  # i32
+%t207 = %t198 + %t206
+%t210 = %t207 + carry@12
+%t222 = %t210 % 32768
+*%t205 = %t222  # i32
+%t228 = %t210 / 32768
+carry@12 = %t228
+j@12 = j@12 + 1
+%t197 = *(%t196 + 4)  # i32
+%t198 = factor@12 * %t197
+%t204 = i@9 + j@12
+%t205 = &%t199[%t204]  # int
+%t206 = *%t205  # i32
+%t207 = %t198 + %t206
+%t210 = %t207 + carry@12
+%t222 = %t210 % 32768
+*%t205 = %t222  # i32
+%t228 = %t210 / 32768
+carry@12 = %t228
+j@12 = j@12 + 1
+%t197 = *(%t196 + 8)  # i32
+%t198 = factor@12 * %t197
+%t204 = i@9 + j@12
+%t205 = &%t199[%t204]  # int
+%t206 = *%t205  # i32
+%t207 = %t198 + %t206
+%t210 = %t207 + carry@12
+%t222 = %t210 % 32768
+*%t205 = %t222  # i32
+%t228 = %t210 / 32768
+carry@12 = %t228
+j@12 = j@12 + 1
+%t197 = *(%t196 + 12)  # i32
+%t198 = factor@12 * %t197
+%t204 = i@9 + j@12
+%t205 = &%t199[%t204]  # int
+%t206 = *%t205  # i32
+%t207 = %t198 + %t206
+%t210 = %t207 + carry@12
+%t222 = %t210 % 32768
+*%t205 = %t222  # i32
+%t228 = %t210 / 32768
+carry@12 = %t228
+j@12 = j@12 + 1
+%t196 = %t196 + 16
+%t536 = j@12 != 5
+if %t536 != 0 goto loop_535
+L_26:
+var int k@12
+k@12 = i@9 + 5
+%t243 = &scratch@9
+goto L_27
+L_28:
+%t246 = &%t243[k@12]  # int
+%t247 = *%t246  # i32
+%t250 = %t247 + carry@12
+%t259 = %t250 % 32768
+*%t246 = %t259  # i32
+%t265 = %t250 / 32768
+carry@12 = %t265
+k@12 = k@12 + 1
+L_27:
+%t241 = carry@12 > 0
+if %t241 != 0 goto L_28
+L_29:
+i@9 = i@9 + 1
+L_21:
+%t170 = i@9 < 5
+if %t170 != 0 goto L_22
+L_23:
+i@9 = 0
+%t284 = &scratch@9
+%t283 = &output@9[i@9]  # int
+%t289 = i@9 + 5
+%t290 = &%t284[%t289]  # int
+%t291 = *%t290  # i32
+*%t283 = %t291  # i32
+i@9 = i@9 + 1
+%t283 = &output@9[i@9]  # int
+%t289 = i@9 + 5
+%t290 = &%t284[%t289]  # int
+%t291 = *%t290  # i32
+*%t283 = %t291  # i32
+i@9 = i@9 + 1
+%t283 = &output@9[i@9]  # int
+%t289 = i@9 + 5
+%t290 = &%t284[%t289]  # int
+%t291 = *%t290  # i32
+*%t283 = %t291  # i32
+i@9 = i@9 + 1
+%t283 = &output@9[i@9]  # int
+%t289 = i@9 + 5
+%t290 = &%t284[%t289]  # int
+%t291 = *%t290  # i32
+*%t283 = %t291  # i32
+i@9 = i@9 + 1
+%t283 = &output@9[i@9]  # int
+%t289 = i@9 + 5
+%t290 = &%t284[%t289]  # int
+%t291 = *%t290  # i32
+*%t283 = %t291  # i32
+i@9 = i@9 + 1
+L_32:
+%t297 = &rsa_modulus@1
+push output@9
+push %t297
+call @rsa_compare
+%t298 = RET
+%t299 = %t298 >= 0
+if %t299 != 0 goto L_33
+goto L_34
+L_33:
+push output@9
+call @rsa_subtract_modulus
+goto L_35
+L_34:
+L_35:
+ret
+end @rsa_montgomery_multiply
+
+void @rsa_power()
+para int message@17[]
+para int exponent@17[]
+para int output@17[]
+arr int remaining@17[5]
+arr int base@17[5]
+arr int result@17[5]
+var int i@17
+i@17 = 0
+%t307 = &remaining@17
+%t316 = &result@17
+%t320 = &rsa_r_mod@1
+%t310 = &%t307[i@17]  # int
+%t314 = &exponent@17[i@17]  # int
+%t315 = *%t314  # i32
+*%t310 = %t315  # i32
+%t319 = &%t316[i@17]  # int
+%t323 = &%t320[i@17]  # int
+%t324 = *%t323  # i32
+*%t319 = %t324  # i32
+i@17 = i@17 + 1
+%t310 = &%t307[i@17]  # int
+%t314 = &exponent@17[i@17]  # int
+%t315 = *%t314  # i32
+*%t310 = %t315  # i32
+%t319 = &%t316[i@17]  # int
+%t323 = &%t320[i@17]  # int
+%t324 = *%t323  # i32
+*%t319 = %t324  # i32
+i@17 = i@17 + 1
+%t310 = &%t307[i@17]  # int
+%t314 = &exponent@17[i@17]  # int
+%t315 = *%t314  # i32
+*%t310 = %t315  # i32
+%t319 = &%t316[i@17]  # int
+%t323 = &%t320[i@17]  # int
+%t324 = *%t323  # i32
+*%t319 = %t324  # i32
+i@17 = i@17 + 1
+%t310 = &%t307[i@17]  # int
+%t314 = &exponent@17[i@17]  # int
+%t315 = *%t314  # i32
+*%t310 = %t315  # i32
+%t319 = &%t316[i@17]  # int
+%t323 = &%t320[i@17]  # int
+%t324 = *%t323  # i32
+*%t319 = %t324  # i32
+i@17 = i@17 + 1
+%t310 = &%t307[i@17]  # int
+%t314 = &exponent@17[i@17]  # int
+%t315 = *%t314  # i32
+*%t310 = %t315  # i32
+%t319 = &%t316[i@17]  # int
+%t323 = &%t320[i@17]  # int
+%t324 = *%t323  # i32
+*%t319 = %t324  # i32
+i@17 = i@17 + 1
+L_38:
+%t330 = &rsa_r_squared_mod@1
+%t331 = &base@17
+push message@17
+push %t330
+push %t331
+call @rsa_montgomery_multiply
+var int high@17
+high@17 = 4
+%t339 = &remaining@17
+goto L_39
+L_42:
+%t342 = &%t339[high@17]  # int
+%t343 = *%t342  # i32
+%t344 = %t343 == 0
+if %t344 != 0 goto L_40
+goto L_41
+L_40:
+high@17 = high@17 - 1
+L_39:
+%t338 = high@17 >= 0
+if %t338 != 0 goto L_42
+L_41:
+goto L_43
+L_44:
+%t352 = &remaining@17
+%t354 = *%t352  # i32
+%t355 = %t354 % 2
+%t356 = %t355 == 1
+if %t356 != 0 goto L_46
+goto L_47
+L_46:
+%t357 = &result@17
+%t358 = &base@17
+push %t357
+push %t358
+push %t357
+call @rsa_montgomery_multiply
+goto L_48
+L_47:
+L_48:
+var int carry@20
+carry@20 = 0
+i@17 = high@17
+%t373 = &remaining@17
+%t542 = i@17 < 0
+if %t542 != 0 goto L_51
+%t537 = i@17 - 0
+%t543 = %t537 + 1
+%t538 = %t543 & 7
+%t539 = i@17 - %t538
+%t544 = i@17 == %t539
+if %t544 != 0 goto loop_541
+loop_540:
+%t372 = carry@20 * 32768
+%t376 = &%t373[i@17]  # int
+%t377 = *%t376  # i32
+%t378 = %t372 + %t377
+%t385 = %t378 / 2
+*%t376 = %t385  # i32
+%t389 = %t378 % 2
+carry@20 = %t389
+i@17 = i@17 - 1
+%t545 = i@17 != %t539
+if %t545 != 0 goto loop_540
+loop_541:
+%t546 = i@17 == -1
+if %t546 != 0 goto L_51
+%t376 = &%t373[i@17]  # int
+loop_547:
+%t372 = carry@20 * 32768
+%t377 = *(%t376 + 0)  # i32
+%t378 = %t372 + %t377
+%t385 = %t378 / 2
+*(%t376 + 0) = %t385  # i32
+%t389 = %t378 % 2
+carry@20 = %t389
+%t372 = carry@20 * 32768
+%t377 = *(%t376 + -4)  # i32
+%t378 = %t372 + %t377
+%t385 = %t378 / 2
+*(%t376 + -4) = %t385  # i32
+%t389 = %t378 % 2
+carry@20 = %t389
+%t372 = carry@20 * 32768
+%t377 = *(%t376 + -8)  # i32
+%t378 = %t372 + %t377
+%t385 = %t378 / 2
+*(%t376 + -8) = %t385  # i32
+%t389 = %t378 % 2
+carry@20 = %t389
+%t372 = carry@20 * 32768
+%t377 = *(%t376 + -12)  # i32
+%t378 = %t372 + %t377
+%t385 = %t378 / 2
+*(%t376 + -12) = %t385  # i32
+%t389 = %t378 % 2
+carry@20 = %t389
+%t372 = carry@20 * 32768
+%t377 = *(%t376 + -16)  # i32
+%t378 = %t372 + %t377
+%t385 = %t378 / 2
+*(%t376 + -16) = %t385  # i32
+%t389 = %t378 % 2
+carry@20 = %t389
+%t372 = carry@20 * 32768
+%t377 = *(%t376 + -20)  # i32
+%t378 = %t372 + %t377
+%t385 = %t378 / 2
+*(%t376 + -20) = %t385  # i32
+%t389 = %t378 % 2
+carry@20 = %t389
+%t372 = carry@20 * 32768
+%t377 = *(%t376 + -24)  # i32
+%t378 = %t372 + %t377
+%t385 = %t378 / 2
+*(%t376 + -24) = %t385  # i32
+%t389 = %t378 % 2
+carry@20 = %t389
+%t372 = carry@20 * 32768
+%t377 = *(%t376 + -28)  # i32
+%t378 = %t372 + %t377
+%t385 = %t378 / 2
+*(%t376 + -28) = %t385  # i32
+%t389 = %t378 % 2
+carry@20 = %t389
+%t376 = %t376 + -32
+i@17 = i@17 + -8
+%t548 = i@17 != -1
+if %t548 != 0 goto loop_547
+L_51:
+%t397 = &remaining@17
+goto L_52
+L_55:
+%t400 = &%t397[high@17]  # int
+%t401 = *%t400  # i32
+%t402 = %t401 == 0
+if %t402 != 0 goto L_53
+goto L_54
+L_53:
+high@17 = high@17 - 1
+L_52:
+%t396 = high@17 >= 0
+if %t396 != 0 goto L_55
+L_54:
+%t409 = high@17 >= 0
+if %t409 != 0 goto L_56
+goto L_57
+L_56:
+%t410 = &base@17
+push %t410
+push %t410
+push %t410
+call @rsa_montgomery_multiply
+goto L_58
+L_57:
+L_58:
+L_43:
+%t351 = high@17 >= 0
+if %t351 != 0 goto L_44
+L_45:
+%t413 = &result@17
+%t414 = &rsa_one@1
+push %t413
+push %t414
+push output@17
+call @rsa_montgomery_multiply
+ret
+end @rsa_power
+
+int @rsa_read_number()
+para int value@25[]
+var int i@25
+i@25 = 0
+var int valid@25
+valid@25 = 1
+goto L_59
+L_60:
+%t426 = &value@25[i@25]  # int
+%t427 = get_int()
+*%t426 = %t427  # i32
+%t432 = *%t426  # i32
+%t433 = %t432 < 0
+if %t433 != 0 goto L_62
+L_65:
+%t437 = &value@25[i@25]  # int
+%t438 = *%t437  # i32
+%t441 = %t438 >= 32768
+if %t441 != 0 goto L_62
+goto L_63
+L_62:
+valid@25 = 0
+goto L_64
+L_63:
+L_64:
+i@25 = i@25 + 1
+L_59:
+%t422 = i@25 < 5
+if %t422 != 0 goto L_60
+L_61:
+%t448 = &rsa_modulus@1
+push value@25
+push %t448
+call @rsa_compare
+%t449 = RET
+%t450 = %t449 >= 0
+if %t450 != 0 goto L_66
+goto L_67
+L_66:
+valid@25 = 0
+goto L_68
+L_67:
+L_68:
+ret valid@25
+end @rsa_read_number
+
+void @rsa_print_number()
+para int value@29[]
+var int i@29
+i@29 = 0
+%t463 = &value@29[i@29]  # int
+%t464 = *%t463  # i32
+print_string(str_0)
+print_int(%t464)
+i@29 = i@29 + 1
+%t463 = &value@29[i@29]  # int
+%t464 = *%t463  # i32
+print_string(str_0)
+print_int(%t464)
+i@29 = i@29 + 1
+%t463 = &value@29[i@29]  # int
+%t464 = *%t463  # i32
+print_string(str_0)
+print_int(%t464)
+i@29 = i@29 + 1
+%t463 = &value@29[i@29]  # int
+%t464 = *%t463  # i32
+print_string(str_0)
+print_int(%t464)
+i@29 = i@29 + 1
+%t463 = &value@29[i@29]  # int
+%t464 = *%t463  # i32
+print_string(str_0)
+print_int(%t464)
+i@29 = i@29 + 1
+L_71:
+print_string(str_1)
+ret
+end @rsa_print_number
 
 int @main()
-print_int(5)
-print_string(str_0)
-print_int(6)
-ret 0
+var int count@31
+%t470 = get_int()
+count@31 = %t470
+var int index@31
+index@31 = 0
+var int failures@31
+failures@31 = 0
+%t475 = %t470 <= 0
+if %t475 != 0 goto L_72
+goto L_73
+L_72:
+print_string(str_2)
+ret 1
+L_73:
+L_74:
+%t497 = &rsa_public_exponent@1
+%t500 = &rsa_private_exponent@1
+goto L_75
+L_76:
+arr int message@33[5]
+arr int expected@33[5]
+arr int ciphertext@33[5]
+arr int recovered@33[5]
+%t482 = &message@33
+push %t482
+call @rsa_read_number
+%t483 = RET
+var int valid_expected@33
+%t485 = &expected@33
+push %t485
+call @rsa_read_number
+%t486 = RET
+valid_expected@33 = %t486
+%t489 = %t483 == 0
+if %t489 != 0 goto L_78
+L_81:
+%t492 = valid_expected@33 == 0
+if %t492 != 0 goto L_78
+goto L_79
+L_78:
+%t495 = index@31 + 1
+print_string(str_3)
+print_int(%t495)
+print_string(str_4)
+ret 1
+L_79:
+L_80:
+%t496 = &message@33
+%t498 = &ciphertext@33
+push %t496
+push %t497
+push %t498
+call @rsa_power
+%t501 = &recovered@33
+push %t498
+push %t500
+push %t501
+call @rsa_power
+var int passed@33
+passed@33 = 1
+%t504 = &expected@33
+push %t498
+push %t504
+call @rsa_compare
+%t505 = RET
+%t506 = %t505 != 0
+if %t506 != 0 goto L_82
+L_85:
+%t507 = &recovered@33
+%t508 = &message@33
+push %t507
+push %t508
+call @rsa_compare
+%t509 = RET
+%t510 = %t509 != 0
+if %t510 != 0 goto L_82
+goto L_83
+L_82:
+passed@33 = 0
+failures@31 = failures@31 + 1
+goto L_84
+L_83:
+L_84:
+%t518 = index@31 + 1
+print_string(str_5)
+print_int(%t518)
+print_string(str_6)
+%t519 = &ciphertext@33
+push %t519
+call @rsa_print_number
+print_string(str_7)
+%t520 = &recovered@33
+push %t520
+call @rsa_print_number
+print_string(str_8)
+print_int(passed@33)
+print_string(str_9)
+index@31 = %t518
+L_75:
+%t480 = index@31 < count@31
+if %t480 != 0 goto L_76
+L_77:
+print_string(str_10)
+print_int(failures@31)
+print_string(str_11)
+var int status@31
+status@31 = 0
+%t532 = failures@31 > 0
+if %t532 != 0 goto L_86
+goto L_87
+L_86:
+status@31 = 1
+goto L_88
+L_87:
+L_88:
+ret status@31
 end @main

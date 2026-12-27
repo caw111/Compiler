@@ -21,6 +21,11 @@ public class TokenTypeMap {
             Map.entry("if", TokenType.IFTK),
             Map.entry("switch", TokenType.SWITCHTK),
             // Map.entry("cin", TokenType.CINTK),
+//            Map.entry("for",  TokenType.FORTK),
+//            Map.entry("bitand", TokenType.BITAND),
+//            Map.entry("divmod", TokenType.DIVMOD),
+//            Map.entry("dist", TokenType.DIST),
+//            Map.entry("??", TokenType.DQUES),
 
             Map.entry("!=", TokenType.NEQ),
             Map.entry("<=", TokenType.LEQ),
@@ -45,6 +50,7 @@ public class TokenTypeMap {
             Map.entry("{", TokenType.LBRACE),
             Map.entry("}", TokenType.RBRACE),
             Map.entry("-", TokenType.MINU),
+
 
             Map.entry("=", TokenType.ASSIGN)
     );

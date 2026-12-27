@@ -1,0 +1,9 @@
+int main() {
+    char s[3] = "ab";
+    printf("%s %c", s, s[0]);
+    printf("%d", s[1]);
+    printf("%c %s", s[0]);
+    printf("%s", s[0]);
+    printf("%d", (int)s[0]);
+    return 0;
+}

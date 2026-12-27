@@ -22,6 +22,7 @@ public enum TokenType {
     IFTK,       // if
     // CINTK,
     // SHR,
+    // FORTK,
 
     NEQ,        // !=
     LEQ,        // <=
@@ -40,6 +41,11 @@ public enum TokenType {
     SEMICN,     // ;
     // ARROW,      // ->
     // PPLUS,      // ++
+//    MMULT,       // **
+//    BITAND,
+//    DIVMOD,
+//    DIST,
+//    DQUES,
 
     LSS,        // <
     ASSIGN,     // =

@@ -433,6 +433,7 @@ public class MipsGenerator {
         String y = operand(b, "$t1");
         String args = dst + ", " + x + ", " + y;
         switch (op) {
+            case AND -> emit("and " + args);
             case ADD -> emit("addu " + args);
             case SUB -> emit("subu " + args);
             case MUL -> {

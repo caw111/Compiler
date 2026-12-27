@@ -22,6 +22,7 @@ public class IRExprGenerator {
     public record Function(String name) implements Value {}
 
     public enum Operator {
+        AND,
         ADD, SUB, MUL, DIV, MOD, EQ, NE, LT, LE, GT, GE, TRUNC8, COPY, MASK, TRIANGLE,
         LABEL, JUMP, BRNZ, ALLOC, ADDR, INDEX1, INDEX4,
         LOAD, LOAD8, STORE, STORE8, ZERO,
@@ -241,6 +242,33 @@ public class IRExprGenerator {
                 continueTargets.pop(); breakTargets.pop();
                 emitJump(cond); emitLabel(end);
             }
+//            case FORTK -> {
+//                String cond = newLabel(), body = newLabel(), end = newLabel(), step = newLabel();
+//                if("<ForInit>".equals(nodes.get(2).getName())) {
+//                    generateAssignment(child(stmt, "<ForInit>"));
+//                } else if("<VarDecl>".equals(nodes.get(2).getName())) {
+//                    AstNode decl = child(stmt, "<VarDecl>");
+//                    AstNode def = child(decl, "<VarDef>");
+//                    generateVarDef(def);
+//                }
+//                emitLabel(cond);
+//                if(child(stmt, "<Cond>") != null)  generateCond(child(stmt, "<Cond>"), body, end);
+//
+//                emitLabel(body);
+//                breakTargets.push(end); continueTargets.push(step);
+//                generateStmt(child(stmt, "<Stmt>"));
+//                continueTargets.pop(); breakTargets.pop();
+//                emitJump(step);
+//
+//                emitLabel(step);
+//                if(child(stmt, "<ForStmt>") != null) {
+//                    generateAssignment(child(stmt, "<ForStmt>"));
+//                }
+//                emitJump(cond);
+//
+//                emitLabel(end);
+//            }
+//            case DIVMOD -> generateDivMod(stmt);
             case BREAKTK -> emitJump(breakTargets.element());
             case CONTINUETK -> emitJump(continueTargets.element());
             case SWITCHTK -> generateSwitch(stmt);
@@ -270,6 +298,19 @@ public class IRExprGenerator {
         }
         breakTargets.pop(); emitLabel(end);
     }
+
+//    public void generateDivMod(AstNode stmt) {
+//        Value left = generateExpr(named(stmt, "<Exp>").get(0));
+//        Value right = generateExpr(named(stmt, "<Exp>").get(1));
+//        AstNode div = named(stmt,"<LVal>").get(0);
+//        AstNode mod = named(stmt,"<LVal>").get(1);
+//        Value divAddr = generateVariableAddress(div);
+//        Value modAddr = generateVariableAddress(mod);
+//        Value divResult = emit(Operator.DIV, left, right);
+//        Value modResult = emit(Operator.MOD, left, right);
+//        add(Operator.STORE, divResult, divAddr, null);
+//        add(Operator.STORE, modResult, modAddr, null);
+//    }
 
 //    public void generateCin(AstNode stmt) {
 //        AstNode lv = child(stmt, "<LVal>");
@@ -330,12 +371,54 @@ public class IRExprGenerator {
 //                } else {
 //                    result = emit(binaryOperator(nodes.get(1).getToken().getType()), left, right);
 //                }
-                result = emit(binaryOperator(nodes.get(1).getToken().getType()), left, right);
+//                if(nodes.get(1).getToken().getLexeme().equals("**")) {
+//                    result = generateMMult(left, right);
+//                } else if(nodes.get(1).getToken().getLexeme().equals("bitand")) {
+//                    result = generateBitAnd(left, right);
+//                } else if(nodes.get(1).getToken().getLexeme().equals("dist")) {
+//                    result = generateDist(left, right);
+//                } else {
+                    result = emit(binaryOperator(nodes.get(1).getToken().getType()), left, right);
+//                }
                 yield charExpr(node) ? truncate(result) : result;
             }
             default -> throw new IllegalStateException("未知表达式：" + node.getName());
         };
     }
+
+//    private Value generateBitAnd(Value left, Value right) {
+//        return emit(Operator.AND, left, right);
+//    }
+//
+//    private Value generateDist(Value left, Value right) {
+//        Value temp = emit(Operator.SUB, left, right);
+//        Value bool = emit(Operator.GT, temp, new Immediate(0));
+//        String no = newLabel(), end = newLabel();
+//        emitBranchNonzero(bool, end);
+//        emitLabel(no);
+//        add(Operator.SUB, new Immediate(0), temp, temp);
+//        emitLabel(end);
+//        return temp;
+//    }
+//
+//    private Value generateMMult(Value left, Value right) {
+//        Value temp = new Temporary(nextTempId++);
+//        Value sum = new Temporary(nextTempId++);
+//        add(Operator.ADD, left, right, temp);
+//        add(Operator.COPY, temp, null, sum);
+//        String loop = newLabel(), end = newLabel();
+//        Value i = new Temporary(nextTempId++);
+//        add(Operator.COPY, new Immediate(1), null, i);
+//
+//        emitLabel(loop);
+//        emitBranchNonzero(emit(Operator.GE, i, right), end);
+//        add(Operator.ADD, i, new Immediate(1), i);
+//        add(Operator.MUL, sum, temp, sum);
+//        emitJump(loop);
+//
+//        emitLabel(end);
+//        return sum;
+//    }
 
 //    private Value generateArrow(Value left, Value right) {
 //        String loop = newLabel(), end = newLabel();
@@ -485,9 +568,21 @@ public class IRExprGenerator {
 //                    result = (int) (count * sum / 2);
 //                    break;
 //                }
+//                if(nodes.get(1).getToken().getType() == TokenType.MMULT) {
+//                    long count = (long) a + b;
+//                    long sum = count ;
+//                    for(int i=1;i<b;i++) {
+//                        sum *= count;
+//                    }
+//                    result = (int) sum;
+//                    break;
+//                }
+//                if(nodes.get(1).getToken().getType() == TokenType.DIST) {
+//                    return a>b ? a-b : b-a;
+//                }
                 result = switch (binaryOperator(nodes.get(1).getToken().getType())) {
                     case ADD -> a + b; case SUB -> a - b; case MUL -> a * b;
-                    case DIV -> a / b; case MOD -> a % b;
+                    case DIV -> a / b; case MOD -> a % b; case AND -> a & b;
                     default -> throw new IllegalStateException("非常量算术运算");
                 };
         }
@@ -500,6 +595,7 @@ public class IRExprGenerator {
             case DIV -> Operator.DIV; case MOD -> Operator.MOD; case EQL -> Operator.EQ;
             case NEQ -> Operator.NE; case LSS -> Operator.LT; case LEQ -> Operator.LE;
             case GRE -> Operator.GT; case GEQ -> Operator.GE;
+            // case BITAND -> Operator.AND;
             default -> throw new IllegalArgumentException("未知二元运算：" + type);
         };
     }
@@ -589,6 +685,7 @@ public class IRExprGenerator {
         return switch (op) {
             case ADD -> "+"; case SUB -> "-"; case MUL -> "*"; case DIV -> "/"; case MOD -> "%";
             case EQ -> "=="; case NE -> "!="; case LT -> "<"; case LE -> "<="; case GT -> ">"; case GE -> ">=";
+            case AND -> "&";
             default -> throw new IllegalArgumentException("未知二元运算 " + op);
         };
     }

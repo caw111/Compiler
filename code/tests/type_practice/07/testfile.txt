@@ -1,0 +1,10 @@
+void ping() { return; }
+int main() {
+    int a[2] = {1, 2};
+    int x = (int)a[0];
+    x = (int)
+        a;
+    x = (int)ping();
+    x = (int)missing;
+    return 0;
+}

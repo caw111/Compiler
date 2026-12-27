@@ -1,0 +1,15 @@
+int main() {
+    int q = 0, r = 0, a[2] = {0, 0};
+    char c = 'a';
+    const int k = 2;
+    divmod(9, 2, q, a[0]);
+    divmod(
+        c,
+        2,
+        k,
+        a);
+    divmod(9, 2, c, r);
+    divmod(9, 2, missing, r);
+    divmod(9, c, q, r);
+    return 0;
+}

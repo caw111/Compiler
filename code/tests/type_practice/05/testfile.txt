@@ -1,0 +1,15 @@
+char letter() {
+    return 65;
+}
+void show() {
+    return 'x';
+}
+int f() {
+    return;
+}
+int g() {
+    int x = 1;
+}
+int main() {
+    return 0;
+}

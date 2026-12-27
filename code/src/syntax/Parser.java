@@ -522,6 +522,39 @@ public class Parser {
 //                lVal();
 //                expect(TokenType.SEMICN);
 //                break;
+//            case FORTK:
+//                advance();
+//                advance();
+//                if(peekType() != TokenType.SEMICN) {
+//                    forInit();
+//                }
+//                expect(TokenType.SEMICN);
+//                if (isExpStart() && !isAssignStmt()) {
+//                    cond();
+//                }
+//
+//                expect(TokenType.SEMICN);
+//
+//                if (isAssignStmt()) {
+//                    forStmt();
+//                }
+//                expect(TokenType.RPARENT);
+//
+//                stmt();
+//                break;
+//            case DIVMOD:
+//                advance();
+//                advance();
+//                exp();
+//                advance();
+//                exp();
+//                advance();
+//                lVal();
+//                advance();
+//                lVal();
+//                expect(TokenType.RPARENT);
+//                expect(TokenType.SEMICN);
+//                break;
             default:
                 if(isAssignStmt()) {
                     lVal();
@@ -536,6 +569,34 @@ public class Parser {
                 }
                 break;
         }
+        exitNode();
+    }
+
+    private void forInit() {
+        if(peekType() == TokenType.INTTK ||  peekType() == TokenType.CHARTK) {
+            enterNode("<VarDecl>");
+            bType();
+            enterNode("<VarDef>");
+            advance();
+            advance();
+            initVal();
+
+            exitNode();
+            exitNode();
+        } else {
+            enterNode("<ForInit>");
+            lVal();
+            advance();
+            exp();
+            exitNode();
+        }
+    }
+
+    private void forStmt() {
+        enterNode("<ForStmt>");
+        lVal();
+        advance();
+        exp();
         exitNode();
     }
 
@@ -559,6 +620,7 @@ public class Parser {
         || peekType() == TokenType.CONTINUETK || peekType() == TokenType.RETURNTK
         || peekType() == TokenType.PRINTFTK || peekType() == TokenType.LBRACE
         || isExpStart() || islValStart() || peekType() == TokenType.SEMICN
+        // || peekType() == TokenType.FORTK ||  peekType() == TokenType.DIVMOD
         // || peekType() == TokenType.CINTK
         ) {
             return true;
@@ -591,6 +653,11 @@ public class Parser {
         enterNode("<Exp>");
 
         addExp();
+
+//        while(peekType() == TokenType.DQUES) {
+//            advance();
+//            addExp();
+//        }
 
         exitNode();
     }
@@ -725,7 +792,7 @@ public class Parser {
 
         unaryExp();
         while(checkType(TokenType.MULT) || checkType(TokenType.DIV) || checkType(TokenType.MOD)
-               // || checkType(TokenType.ARROW)
+            // || checkType(TokenType.MMULT) || checkType(TokenType.BITAND) || checkType(TokenType.DIST) || checkType(TokenType.ARROW)
         ) {
             wrapLeftOperand();
             advance();

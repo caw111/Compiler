@@ -124,6 +124,10 @@ public class Lexer {
 //                }
                 return new Token(TokenType.MINU, "-", line);
             case '*':
+//                if(!isAtEnd() && peek() == '*') {
+//                    advance();
+//                    return new Token(TokenType.MMULT, "**", line );
+//                }
                 return new Token(TokenType.MULT, "*", line);
             case ':':
                 return new Token(TokenType.COLON, ":", line);

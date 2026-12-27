@@ -1,0 +1,10 @@
+int main() {
+    char c = 'a';
+    int x = 8 dist 3;
+    x = (int)c dist 3;
+    x = (int)(c dist 'b');
+    x = c dist 1;
+    x = unknown dist 1;
+    char k = c + 'b';
+    return 0;
+}

@@ -1,8 +1,182 @@
+const int RSA_BASE = 32768;
+const int RSA_LIMBS = 5;
+const int RSA_N_PRIME = 771;
+int rsa_modulus[5] = {85, 0, 32680, 32767, 15};
+int rsa_public_exponent[5] = {1, 2, 0, 0, 0};
+int rsa_private_exponent[5] = {8921, 15035, 31177, 3083, 8};
+int rsa_r_mod[5] = {22528, 32762, 16383, 5, 0};
+int rsa_r_squared_mod[5] = {32258, 17023, 395, 30720, 11};
+int rsa_one[5] = {1, 0, 0, 0, 0};
+int rsa_compare(int a[], int b[]) {
+    int i = RSA_LIMBS - 1;
+    int result = 0;
+    while (i >= 0) {
+        if (a[i] < b[i]) {
+            result = -1;
+            break;
+        }
+        if (a[i] > b[i]) {
+            result = 1;
+            break;
+        }
+        i = i - 1;
+    }
+    return result;
+}
+void rsa_subtract_modulus(int value[]) {
+    int i = 0;
+    int borrow = 0;
+    while (i < RSA_LIMBS) {
+        int digit = value[i] - rsa_modulus[i] - borrow;
+        borrow = 0;
+        if (digit < 0) {
+            digit = digit + RSA_BASE;
+            borrow = 1;
+        }
+        value[i] = digit;
+        i = i + 1;
+    }
+}
+void rsa_montgomery_multiply(int a[], int b[], int output[]) {
+    int scratch[11] = {0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
+    int i = 0;
+    while (i < RSA_LIMBS) {
+        int j = 0;
+        int carry = 0;
+        while (j < RSA_LIMBS) {
+            int product = a[j] * b[i] + scratch[i + j] + carry;
+            scratch[i + j] = product % RSA_BASE;
+            carry = product / RSA_BASE;
+            j = j + 1;
+        }
+        scratch[i + RSA_LIMBS] = carry;
+        i = i + 1;
+    }
+    i = 0;
+    while (i < RSA_LIMBS) {
+        int factor = scratch[i] * RSA_N_PRIME % RSA_BASE;
+        int j = 0;
+        int carry = 0;
+        while (j < RSA_LIMBS) {
+            int product = factor * rsa_modulus[j] + scratch[i + j] + carry;
+            scratch[i + j] = product % RSA_BASE;
+            carry = product / RSA_BASE;
+            j = j + 1;
+        }
+        int k = i + RSA_LIMBS;
+        while (carry > 0) {
+            int sum = scratch[k] + carry;
+            scratch[k] = sum % RSA_BASE;
+            carry = sum / RSA_BASE;
+            k = k + 1;
+        }
+        i = i + 1;
+    }
+    i = 0;
+    while (i < RSA_LIMBS) {
+        output[i] = scratch[i + RSA_LIMBS];
+        i = i + 1;
+    }
+    if (rsa_compare(output, rsa_modulus) >= 0) {
+        rsa_subtract_modulus(output);
+    }
+}
+void rsa_power(int message[], int exponent[], int output[]) {
+    int remaining[5];
+    int base[5];
+    int result[5];
+    int i = 0;
+    while (i < RSA_LIMBS) {
+        remaining[i] = exponent[i];
+        result[i] = rsa_r_mod[i];
+        i = i + 1;
+    }
+    rsa_montgomery_multiply(message, rsa_r_squared_mod, base);
+    int high = RSA_LIMBS - 1;
+    while (high >= 0 && remaining[high] == 0) {
+        high = high - 1;
+    }
+    while (high >= 0) {
+        if (remaining[0] % 2 == 1) {
+            rsa_montgomery_multiply(result, base, result);
+        }
+        int carry = 0;
+        i = high;
+        while (i >= 0) {
+            int digit = carry * RSA_BASE + remaining[i];
+            remaining[i] = digit / 2;
+            carry = digit % 2;
+            i = i - 1;
+        }
+        while (high >= 0 && remaining[high] == 0) {
+            high = high - 1;
+        }
+        if (high >= 0) {
+            rsa_montgomery_multiply(base, base, base);
+        }
+    }
+    rsa_montgomery_multiply(result, rsa_one, output);
+}
+int rsa_read_number(int value[]) {
+    int i = 0;
+    int valid = 1;
+    while (i < RSA_LIMBS) {
+        value[i] = get_int();
+        if (value[i] < 0 || value[i] >= RSA_BASE) {
+            valid = 0;
+        }
+        i = i + 1;
+    }
+    if (rsa_compare(value, rsa_modulus) >= 0) {
+        valid = 0;
+    }
+    return valid;
+}
+void rsa_print_number(int value[]) {
+    int i = 0;
+    while (i < RSA_LIMBS) {
+        printf(" %d", value[i]);
+        i = i + 1;
+    }
+    printf("\n");
+}
 int main() {
-    int a = 5;
-    int b = ++a;
-
-    printf("%d %d", a, b);
-
-    return 0;
+    int count = get_int();
+    int index = 0;
+    int failures = 0;
+    if (count <= 0) {
+        printf("Invalid vector count\n");
+        return 1;
+    }
+    while (index < count) {
+        int message[5];
+        int expected[5];
+        int ciphertext[5];
+        int recovered[5];
+        int valid_message = rsa_read_number(message);
+        int valid_expected = rsa_read_number(expected);
+        if (valid_message == 0 || valid_expected == 0) {
+            printf("Invalid vector %d\n", index + 1);
+            return 1;
+        }
+        rsa_power(message, rsa_public_exponent, ciphertext);
+        rsa_power(ciphertext, rsa_private_exponent, recovered);
+        int passed = 1;
+        if (rsa_compare(ciphertext, expected) != 0 || rsa_compare(recovered, message) != 0) {
+            passed = 0;
+            failures = failures + 1;
+        }
+        printf("Vector %d\nCiphertext:", index + 1);
+        rsa_print_number(ciphertext);
+        printf("Recovered:");
+        rsa_print_number(recovered);
+        printf("Passed: %d\n", passed);
+        index = index + 1;
+    }
+    printf("Failures: %d\n", failures);
+    int status = 0;
+    if (failures > 0) {
+        status = 1;
+    }
+    return status;
 }

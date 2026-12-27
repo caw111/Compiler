@@ -1,0 +1,11 @@
+int head(int a[]) { return a[0]; }
+int main() {
+    int a[2] = {4, 8};
+    char k = (char)1;
+    int x = head(a);
+    x = head(a[0]);
+    x = a[k];
+    x = a[(int)k];
+    x = x[0];
+    return 0;
+}

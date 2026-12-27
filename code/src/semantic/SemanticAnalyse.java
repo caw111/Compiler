@@ -270,6 +270,11 @@ public class SemanticAnalyse {
             return;
         }
 
+//        if("<ForInit>".equals(node.getName()) || "<ForStmt>".equals(node.getName())) {
+//            checkAssignment(node);
+//            return ;
+//        }
+
         for (AstNode child : node.getChildren()) {
             traverse(child);
         }
@@ -949,6 +954,19 @@ public class SemanticAnalyse {
                     }
                     return ;
                 }
+//                case FORTK -> {
+//                    loopDepth++;
+//                    levelUp();
+//                    try {
+//                        for(var child : node.getChildren()) {
+//                            traverse(child);
+//                        }
+//                    } finally {
+//                        loopDepth--;
+//                        levelDown();
+//                    }
+//                    return ;
+//                }
                 case BREAKTK -> {
                     // break 必须处于 while 或 switch 中
                     if (loopDepth == 0 && switchDepth == 0) {
@@ -980,12 +998,32 @@ public class SemanticAnalyse {
 //                        return;
 //                    }
 //                }
+//                case DIVMOD -> {
+//                    checkDivMod(node);
+//                }
             }
         }
         for (AstNode child : children) {
             traverse(child);
         }
     }
+
+//    private void checkDivMod(AstNode node) {
+//        AstNode exp1 = node.getChildren().get(2);
+//        AstNode exp2 = node.getChildren().get(4);
+//        AstNode lVal1 = node.getChildren().get(6);
+//        AstNode lVal2 = node.getChildren().get(8);
+//        Token lValToken1 = lVal1.getChildren().get(0).getToken();
+//        Token lValToken2 = lVal2.getChildren().get(0).getToken();
+//        Symbol lValSymbol1 = findSymbol(lValToken1.getLexeme());
+//        Symbol lValSymbol2 = findSymbol(lValToken2.getLexeme());
+//        if(lValSymbol1 != null && isConstant(lValSymbol1)) {
+//            report(lValToken1, "h");
+//        }
+//        if(lValSymbol2 != null && isConstant(lValSymbol2)) {
+//            report(lValToken2, "h");
+//        }
+//    }
 
     // 处理 stmt -> lVal = Exp ; 这个语法错误
     private void checkAssignment(AstNode node) {

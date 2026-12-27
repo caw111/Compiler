@@ -45,10 +45,14 @@ public class Compiler {
         Files.writeString(Path.of("error.txt"), String.join("\n", lines)
                 + (lines.isEmpty() ? "" : "\n"), StandardCharsets.UTF_8);
         try (BufferedWriter symbols = Files.newBufferedWriter(Path.of("symbol.txt"), StandardCharsets.UTF_8);
-             BufferedWriter tree = Files.newBufferedWriter(Path.of("parser.txt"), StandardCharsets.UTF_8)) {
+             BufferedWriter tree = Files.newBufferedWriter(Path.of("parser.txt"), StandardCharsets.UTF_8);
+             BufferedWriter lex =  Files.newBufferedWriter(Path.of("lexer.txt"), StandardCharsets.UTF_8) ) {
             if (!lines.isEmpty()) return;
             semantic.getSymbolTable().printSymbolTable(symbols);
             root.printTree(tree);
+            for(var t : tokens) {
+                lex.write(t + "\n");
+            }
         }
         IRExprGenerator generator = new IRExprGenerator(semantic);
         generator.generate(root);

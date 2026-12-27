@@ -36,6 +36,7 @@ varDecl
 
 varDef
     : IDENT ('[' constExp ']')? ('=' initVal)?
+    | IDENT '=' 'get_int' '(' ')'
     ;
 
 initVal
@@ -87,6 +88,17 @@ stmt
     | 'continue' ';'
     | 'return' exp? ';'
     | 'printf' '(' STRINGCONST (',' exp)* ')' ';'
+    | 'for' '(' forInit? ';' cond? ';' forStmt? ')' stmt
+    | 'divmod' '(' exp ',' exp ',' lVal ',' lVal ')' ';'
+    ;
+
+forInit
+    : lVal '=' exp
+    | bType IDENT '=' initVal
+    ;
+
+forStmt
+    : lVal '=' exp
     ;
 
 caseStmt
@@ -96,6 +108,7 @@ caseStmt
 
 exp
     : addExp
+//  | addExp ( '??' addExp)*
     ;
 
 cond
@@ -128,7 +141,7 @@ unaryOp
     : '+'
     | '-'
     | '!'
-    | '++'
+//     | '++'
     ;
 
 funcRParams
@@ -136,7 +149,8 @@ funcRParams
     ;
 
 mulExp
-    : unaryExp (('*' | '/' | '%') unaryExp)*
+    : unaryExp (('*' | '/' | '%' | '**' | '->' | 'bitand') unaryExp)*
+    | mulExp 'dist' unaryExp
     ;
 
 addExp
